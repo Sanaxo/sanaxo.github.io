@@ -1,4 +1,4 @@
-import posts from '../../pages/index/roddit_posts.json'
+import posts from '../../pages/index/roddit_posts.json';
 
 const postTemplate = (userimage, username, title, content, timestamp) => `
   <div class="post__container" data-js-post-container>
@@ -29,27 +29,23 @@ const postTemplate = (userimage, username, title, content, timestamp) => `
   </div>
 `;
 
-
 const postContentTemplate = (text, image, video) => {
-  let contentHTML = ''
-  console.log('text: ', text)
+  let contentHTML = '';
   if (text != '') {
     const textContent = `
       <p class="content__text" data-js-post-content-text>
         ${text}
       </p>
-    `
-    contentHTML = contentHTML + textContent
+    `;
+    contentHTML = contentHTML + textContent;
   }
 
   if (image != '') {
     const imageContent = `
       <img src="${image}" alt="post image" data-js-post-image>
-    `
+    `;
 
-    console.log('imageContent: ', imageContent)
-    contentHTML = contentHTML + imageContent
-    console.log('contentHTML: ', contentHTML)
+    contentHTML = contentHTML + imageContent;
   }
 
   if (video != '') {
@@ -163,61 +159,73 @@ const postContentTemplate = (text, image, video) => {
           </div>
         </div>
       </div>
-    `
+    `;
 
-    contentHTML = contentHTML + videoContent
-
+    contentHTML = contentHTML + videoContent;
   }
 
-  console.log('contentHTML: ', contentHTML)
-  return contentHTML
-}
+  return contentHTML;
+};
 
-const createPost = (userimage='', username='', title='', text='', image='', video='') => {
-  const postElement = document.createElement('div')
-  postElement.classList.add('post')
-  postElement.setAttribute('data-js-post', 'true')
+const createPost = (
+  userimage = '',
+  username = '',
+  title = '',
+  text = '',
+  image = '',
+  video = '',
+) => {
+  const postElement = document.createElement('div');
+  postElement.classList.add('post');
+  postElement.setAttribute('data-js-post', 'true');
 
-  const postContent = postContentTemplate(text, image, video)
+  const postContent = postContentTemplate(text, image, video);
 
-  let timestamp = ''
-  postElement.innerHTML = postTemplate(userimage, username, title, postContent, timestamp)
+  let timestamp = '';
+  postElement.innerHTML = postTemplate(userimage, username, title, postContent, timestamp);
 
-  return postElement
-}
+  return postElement;
+};
 
-const postIds = Object.keys(posts)
-const loadedIds = new Set()
+const postIds = Object.keys(posts);
+const loadedIds = new Set();
 
 const loadRandomPost = () => {
-  const available = postIds.filter(id => !loadedIds.has(id))
+  const available = postIds.filter((id) => !loadedIds.has(id));
   if (available.length === 0) {
-    return null
+    return null;
   }
 
-  const id = available[Math.floor(Math.random() * available.length)]
-  loadedIds.add(id)
+  const id = available[Math.floor(Math.random() * available.length)];
+  loadedIds.add(id);
 
-  const postData = posts[id]
-  const post = createPost(postData.userimage, postData.username, postData.title, postData.content.text, postData.content.image, postData.content.video)
+  const postData = posts[id];
+  const post = createPost(
+    postData.userimage,
+    postData.username,
+    postData.title,
+    postData.content.text,
+    postData.content.image,
+    postData.content.video,
+  );
 
-  return post
-}
+  return post;
+};
 
 const rodditContainers = document.querySelectorAll('[data-js-roddit-container]');
 
 const initPosts = (container) => {
-  const post = loadRandomPost()
-  if (post === null) return
-  container.appendChild(post)
-  window.requestAnimationFrame(()=>{
+  const post = loadRandomPost();
+  if (post === null) return;
+  container.appendChild(post);
+  window.requestAnimationFrame(() => {
     if (container.scrollHeight < window.innerHeight) {
-      initPosts(container)
-    } else return
-  })
-}
+      initPosts(container);
+    } else return;
+  });
+};
 
-rodditContainers.forEach(rodditContainer => {
+rodditContainers.forEach((rodditContainer) => {
   const header = rodditContainer.querySelector('[data-js-roddit-header]');
   const menu = header.querySelector('[data-js-roddit-menu]');
   const menuOpenButton = menu.querySelector('[data-js-roddit-menu-open-button]');
@@ -226,21 +234,20 @@ rodditContainers.forEach(rodditContainer => {
   const menuList = menu.querySelector('[data-js-roddit-menu-list]');
   const menuListItems = menuList.querySelectorAll('[data-js-rodit-menu-list-item]');
   const main = rodditContainer.querySelector('[data-js-roddit-main]');
-  const footer = rodditContainer.querySelector('[data-js-roddit-footer]');  
+  const footer = rodditContainer.querySelector('[data-js-roddit-footer]');
 
   // Fill the viewport with random posts on initial load (no duplicates).
   // The last post may overflow the viewport, but nothing is loaded after it.
-  initPosts(main)
+  initPosts(main);
 
   // Load more posts when the user scrolls near the bottom of the page.
   window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop
-    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight
-    const isNearBottom = scrollTop + window.innerHeight >= scrollHeight
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const isNearBottom = scrollTop + window.innerHeight >= scrollHeight;
 
     if (isNearBottom) {
-      initPosts(main)
+      initPosts(main);
     }
   });
-
 });

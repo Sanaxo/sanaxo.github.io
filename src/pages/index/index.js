@@ -3,7 +3,8 @@ import 'lazysizes';
 import './index.scss';
 
 import '../../defaults/scripts/default';
-import '../../partials/roddit/roddit'
+import '../../partials/doom-fire/doom-fire';
+//import '../../partials/roddit/roddit';
 
 /*
 import cover from "/src/assets/sd-images/ComfyUI_00074_.png"; // importing img file
