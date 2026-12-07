@@ -2,7 +2,7 @@ node_modules/
 .cache/
 
 # Fertige Seite – wird lokal bzw. von GitHub Actions gebaut
-dist/
+
 *.log
 .DS_Store
 Thumbs.db
