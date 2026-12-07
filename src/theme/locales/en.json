@@ -1,0 +1,76 @@
+{
+  "general": {
+    "close": "Close",
+    "menu": "Menu",
+    "previous": "Previous",
+    "next": "Next",
+    "read_more": "Learn more",
+    "back_home": "Back to home"
+  },
+  "language": {
+    "label": "Language",
+    "switch_to": "Switch to {{language}}",
+    "names": {
+      "de": "Deutsch",
+      "en": "English"
+    }
+  },
+  "gallery": {
+    "zoom": "Enlarge {{title}}",
+    "image": "Image",
+    "image_n": "Image {{n}}",
+    "previous_image": "Previous image",
+    "next_image": "Next image"
+  },
+  "video": {
+    "play": "Play",
+    "pause": "Pause",
+    "mute": "Mute/unmute",
+    "volume": "Volume",
+    "position": "Position",
+    "speed": "Speed",
+    "fullscreen": "Fullscreen",
+    "captions": "Captions",
+    "miniplayer": "Picture in picture",
+    "theater": "Theater mode"
+  },
+  "editor": {
+    "choose_image": "Choose image",
+    "choose_video": "Choose video"
+  },
+  "roddit": {
+    "design": "Design",
+    "upvote": "Upvote",
+    "downvote": "Downvote",
+    "score": "{{n}} points",
+    "comments": "{{n}} comments",
+    "share": "Share",
+    "save": "Save",
+    "saved": "Saved",
+    "link_copied": "Link copied",
+    "join": "Join",
+    "joined": "Joined",
+    "search": "Search r/{{community}}",
+    "sort": "Sort",
+    "sort_hot": "Hot",
+    "sort_new": "New",
+    "sort_top": "Top",
+    "load_more": "Load more",
+    "end": "You have seen it all. Time for a break!",
+    "about": "About community",
+    "members": "members",
+    "online": "online",
+    "skin_info": "You are looking at the “{{skin}}” skin. Same content, different design – switch above.",
+    "age_now": "just now",
+    "age_hours": "{{n}}h ago",
+    "age_days": "{{n}}d ago",
+    "basic": {
+      "banner": "**** RODDIT BASIC V2 ****",
+      "memory": "64K RAM SYSTEM  38911 BASIC BYTES FREE",
+      "ready": "READY."
+    },
+    "search_results": "{{n}} results for “{{q}}”",
+    "search_none": "No posts found for “{{q}}”.",
+    "search_clear": "Clear search"
+  }
+}

@@ -1,0 +1,18 @@
+.rich-text {
+  &--narrow &__box {
+    max-width: 780px;
+  }
+
+  &--center &__box {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  &--left.rich-text--narrow &__box {
+    margin-inline: auto; // schmal, aber trotzdem mittig auf der Seite
+  }
+
+  &__button {
+    margin-top: 1.5rem;
+  }
+}

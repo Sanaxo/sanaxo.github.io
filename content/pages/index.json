@@ -1,0 +1,142 @@
+{
+  "title": {
+    "de": "Start",
+    "en": "Home"
+  },
+  "navLabel": {
+    "de": "Start",
+    "en": "Home"
+  },
+  "description": {
+    "de": "Portfolio von Droggelbecher",
+    "en": "Portfolio of Droggelbecher"
+  },
+  "showInNav": false,
+  "navOrder": 0,
+  "sections": [
+    {
+      "id": "s0005",
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Portfolio",
+        "heading": "Projekte",
+        "text": {
+          "de": "Zeichnungen, 3D-Renderings und JavaScript-Experimente – gesammelt an einem Ort.",
+          "en": "Drawings, 3D renders and JavaScript experiments – all in one place."
+        },
+        "layer_back": "/assets/backgrounds/bg-layer-0.png",
+        "layer_front": "",
+        "depth": 1,
+        "layout": "overlay",
+        "height": "large",
+        "align": "center"
+      },
+      "blocks": [
+        {
+          "id": "b0006",
+          "type": "button",
+          "settings": {
+            "label": {
+              "de": "Projekte ansehen",
+              "en": "View projects"
+            },
+            "link": "#projekte",
+            "style": "primary"
+          }
+        },
+        {
+          "id": "b0007",
+          "type": "button",
+          "settings": {
+            "label": "GitHub",
+            "link": "https://github.com/Sanaxo",
+            "style": "outline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s0008",
+      "type": "project-cards",
+      "settings": {
+        "heading": {
+          "de": "Projekte",
+          "en": "Projects"
+        },
+        "subheading": {
+          "de": "Bewege die Maus über die Seite – die Bildebenen reagieren.",
+          "en": "Move your mouse across the page – the image layers react."
+        },
+        "layout": "rows",
+        "card_height": 380,
+        "depth": 1.2
+      },
+      "blocks": [
+        {
+          "id": "bt9rasp1fq",
+          "type": "card",
+          "settings": {
+            "title": "Roddit",
+            "text": {
+              "de": "Ein fiktives Forum in vier Designs",
+              "en": "A fictional forum in four designs"
+            },
+            "link": "page:roddit",
+            "layer_back": "/assets/roddit/aV7NE4n.png",
+            "layer_front": "",
+            "front_fit": "cover"
+          }
+        },
+        {
+          "id": "b000c",
+          "type": "card",
+          "settings": {
+            "title": "Javascript",
+            "text": {
+              "de": "Interaktive Experimente",
+              "en": "Interactive experiments"
+            },
+            "link": "page:javascript",
+            "layer_back": "/assets/cards/javascript-layer-0.png",
+            "layer_front": "/assets/cards/javascript-layer-1.png",
+            "front_fit": "cover"
+          }
+        },
+        {
+          "id": "b000b",
+          "type": "card",
+          "settings": {
+            "title": "Blender",
+            "text": {
+              "de": "3D-Renderings",
+              "en": "3D renders"
+            },
+            "link": "page:blender",
+            "layer_back": "/assets/blender/polocola3.png",
+            "layer_front": "",
+            "front_fit": "cover"
+          }
+        },
+        {
+          "id": "b000a",
+          "type": "card",
+          "settings": {
+            "title": {
+              "de": "2D-Bilder",
+              "en": "2D Images"
+            },
+            "text": {
+              "de": "Fertige digitale Bilder",
+              "en": "Finished digital images"
+            },
+            "link": "page:2d-images",
+            "layer_back": "/assets/cards/finished-layer-0.png",
+            "layer_front": "/assets/cards/finished-layer-1.png",
+            "front_fit": "cover"
+          }
+        }
+      ],
+      "anchor": "projekte"
+    }
+  ]
+}

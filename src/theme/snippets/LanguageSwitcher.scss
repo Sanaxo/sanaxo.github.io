@@ -1,0 +1,28 @@
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+
+  &__item {
+    padding: 0.25em 0.7em;
+    border-radius: 999px;
+    line-height: 1.2;
+    transition: background 150ms, color 150ms;
+
+    &.is-active {
+      background: var(--color-text);
+      color: var(--color-surface);
+    }
+  }
+
+  a.lang-switch__item:hover {
+    background: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+}

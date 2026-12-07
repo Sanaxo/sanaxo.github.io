@@ -1,0 +1,211 @@
+// =============================================================================
+//  Globale Basis-Styles der Portfolio-Seite.
+//  Farben, Schriften, Abstände kommen als CSS-Variablen aus den
+//  Theme-Einstellungen (theme/settings.schema.js).
+// =============================================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @include heading-font;
+  margin: 0 0 0.5em;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: calc(clamp(2.4rem, 6vw, 5rem) * var(--heading-scale) / 100);
+}
+h2 {
+  font-size: calc(clamp(1.8rem, 3.6vw, 3rem) * var(--heading-scale) / 100);
+}
+h3 {
+  font-size: calc(clamp(1.3rem, 2vw, 1.7rem) * var(--heading-scale) / 100);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+// ---------------------------------------------------------------------------
+//  Seitenrahmen mit Hintergrundbild (wie "BG layer 1" der alten Seite)
+// ---------------------------------------------------------------------------
+.site {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  &--bg-fixed {
+    background-attachment: fixed;
+  }
+
+  > main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-spacing);
+    padding-block: calc(var(--section-spacing) / 2) var(--section-spacing);
+  }
+}
+
+// Platz für den fixierten Header beim Springen zu #anker
+.page-section {
+  scroll-margin-top: 100px;
+}
+
+// Sections beim Scrollen einblenden (JS setzt .reveal-armed / .is-visible)
+.page-section.reveal-armed {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-section.reveal-armed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+//  Wiederverwendbare Klassen
+// ---------------------------------------------------------------------------
+.container {
+  @include container;
+}
+
+.panel {
+  @include glass;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+
+  h2 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  &--center {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8em;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+// Text aus dem "richtext"-Feld
+.rte {
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  a {
+    color: var(--color-accent);
+    @include clickable; // am Ende, wegen verschachtelter Regeln
+  }
+
+  ul,
+  ol {
+    padding-left: 1.2em;
+  }
+}
+
+// Platzhalter für leere Bilder (nur im Editor sichtbar)
+.placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  background: repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.05) 0 10px, rgb(0 0 0 / 0.1) 10px 20px);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  border-radius: inherit;
+}
+
+// Fehleranzeige im Editor
+.pb-section-error {
+  @include container;
+  padding: 1rem 1.25rem;
+  border: 2px dashed #d33;
+  border-radius: 10px;
+  background: #fff3f3;
+  color: #8a1010;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+
+  pre {
+    white-space: pre-wrap;
+    margin: 0.5rem 0 0;
+  }
+}

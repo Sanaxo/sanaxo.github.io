@@ -1,0 +1,36 @@
+{
+  "title": {
+    "de": "Seite nicht gefunden",
+    "en": "Page not found"
+  },
+  "navLabel": "404",
+  "description": "",
+  "showInNav": false,
+  "navOrder": 99,
+  "sections": [
+    {
+      "id": "s001i",
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "\"Hier gibt es keine Fische\" - Der Eisstadionsprecher",
+        "heading": {
+          "de": "404",
+          "en": "Nothing here."
+        },
+        "text": {
+          "de": "Hier ist nichts.\nDie Seite gibt es leider nicht (mehr).",
+          "en": "Sorry, this page doesn't exist (anymore)."
+        },
+        "button_label": {
+          "de": "Zur Startseite",
+          "en": "Back to home"
+        },
+        "button_link": "page:index",
+        "align": "center",
+        "width": "narrow",
+        "panel": true
+      },
+      "blocks": []
+    }
+  ]
+}

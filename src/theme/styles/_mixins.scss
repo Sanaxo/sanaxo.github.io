@@ -1,0 +1,103 @@
+// =============================================================================
+//  Mixins & Breakpoints
+//  Wird automatisch in JEDE .scss-Datei unter theme/ eingebunden
+//  (siehe vite.config.js → additionalData). Du kannst also direkt schreiben:
+//
+//    .mein-element {
+//      @include glass;
+//      @include mobile { padding: 1rem; }
+//    }
+// =============================================================================
+
+$bp-tablet: 640px;
+$bp-desktop: 1024px;
+
+@mixin mobile {
+  @media (max-width: #{$bp-tablet - 0.02px}) {
+    @content;
+  }
+}
+
+@mixin tablet-and-up {
+  @media (min-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin below-desktop {
+  @media (max-width: #{$bp-desktop - 0.02px}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+
+// Zentrierter Inhaltsbereich mit maximaler Breite
+@mixin container {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+// Milchglas-Panel – modernisierte Version der halbtransparenten weißen Boxen
+// der alten Seite (rgba(255,255,255,.65)).
+@mixin glass {
+  background: color-mix(in srgb, var(--color-surface) var(--surface-opacity), transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+// Unterstrich-Animation von links nach rechts (aus clickable.scss der alten Seite)
+@mixin clickable {
+  position: relative;
+  --after-right: 100%;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: var(--after-right);
+    bottom: 0.1em;
+    height: 2px;
+    background: currentColor;
+    transition: right 400ms ease-in-out;
+  }
+
+  &:hover::after,
+  &:focus-visible::after,
+  &.is-active::after {
+    --after-right: 0;
+    right: 0;
+  }
+}
+
+// Hover-Effekt der alten Startseiten-Karten: mehr Sättigung + Text-Schatten
+@mixin legacy-hover {
+  transition: filter 150ms ease-in-out, text-shadow 150ms ease-in-out;
+
+  &:hover {
+    filter: saturate(1.6);
+    text-shadow: 0 0 7px rgb(0 0 0 / 0.55);
+  }
+}
+
+@mixin heading-font {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

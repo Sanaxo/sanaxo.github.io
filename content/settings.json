@@ -1,0 +1,69 @@
+{
+  "site": {
+    "title": "Droggelbecher",
+    "description": {
+      "de": "Portfolio mit Zeichnungen, 3D-Renderings und JavaScript-Experimenten.",
+      "en": "Portfolio with drawings, 3D renders and JavaScript experiments."
+    },
+    "basePath": "/",
+    "favicon": "",
+    "languages": [
+      "de",
+      "en"
+    ],
+    "defaultLanguage": "de",
+    "languageDetection": "browser",
+    "url": ""
+  },
+  "theme": {},
+  "layout": {
+    "header": [
+      {
+        "id": "s0001",
+        "type": "header",
+        "settings": {
+          "logo_text": "Sanaxo",
+          "show_pages": true,
+          "sticky": true,
+          "align": "right"
+        },
+        "blocks": [
+          {
+            "id": "b0002",
+            "type": "link",
+            "settings": {
+              "label": "GitHub",
+              "link": "https://github.com/Sanaxo",
+              "icon": "/assets/icons/github.png"
+            }
+          }
+        ]
+      }
+    ],
+    "footer": [
+      {
+        "id": "s0003",
+        "type": "footer",
+        "settings": {
+          "heading": "Droggelbecher",
+          "text": {
+            "de": "Danke fürs Vorbeischauen! Alle Arbeiten © Droggelbecher.",
+            "en": "Thanks for stopping by! All works © Droggelbecher."
+          },
+          "copyright": "© {year} Droggelbecher"
+        },
+        "blocks": [
+          {
+            "id": "b0004",
+            "type": "link",
+            "settings": {
+              "label": "GitHub",
+              "link": "https://github.com/Sanaxo",
+              "icon": "/assets/icons/github.png"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+.gallery {
+  &__grid {
+    display: grid;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    grid-template-columns: repeat(2, 1fr);
+
+    @include desktop {
+      grid-template-columns: repeat(var(--cols), 1fr);
+    }
+  }
+
+  &--masonry &__grid {
+    display: block;
+    columns: 2;
+    column-gap: clamp(0.75rem, 2vw, 1.5rem);
+
+    @include desktop {
+      columns: var(--cols);
+    }
+  }
+
+  &__item {
+    margin: 0;
+    break-inside: avoid;
+
+    .gallery--masonry & {
+      margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+    }
+  }
+
+  &__thumb {
+    @include glass;
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    cursor: zoom-in;
+    aspect-ratio: var(--ratio);
+
+    .gallery--masonry & {
+      aspect-ratio: auto;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    img,
+    .placeholder {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      // leicht vergrößert wie .Image { width: 110% } der alten Galerie
+      transform: scale(1.04);
+      transition: transform 400ms ease, filter 200ms ease;
+    }
+
+    &:hover img {
+      transform: scale(1.12);
+      filter: saturate(1.4);
+    }
+  }
+
+  &__zoom {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 200ms, transform 200ms;
+  }
+
+  &__thumb:hover &__zoom,
+  &__thumb:focus-visible &__zoom {
+    opacity: 1;
+    transform: none;
+  }
+}

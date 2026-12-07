@@ -1,0 +1,129 @@
+{
+  "title": "Blender",
+  "navLabel": "Blender",
+  "description": {
+    "de": "3D-Renderings mit Blender",
+    "en": "3D renders made with Blender"
+  },
+  "showInNav": true,
+  "navOrder": 3,
+  "sections": [
+    {
+      "id": "s0010",
+      "type": "image-with-text",
+      "settings": {
+        "image": "/assets/blender/polocola3.png",
+        "image_position": "left",
+        "contain": false,
+        "eyebrow": "3D",
+        "heading": "Blender",
+        "text": {
+          "de": "Produkt-Renderings und Shader-Experimente – von der fiktiven PoloCola-Dose bis zum Flakon.",
+          "en": "Product renders and shader experiments – from the fictional PoloCola can to the flacon."
+        },
+        "button_label": "",
+        "button_link": ""
+      },
+      "blocks": []
+    },
+    {
+      "id": "s0011",
+      "type": "gallery",
+      "settings": {
+        "heading": "Renderings",
+        "text": "",
+        "style": "grid",
+        "columns": 3,
+        "ratio": "1 / 1",
+        "show_titles": true,
+        "lightbox": true
+      },
+      "blocks": [
+        {
+          "id": "b0012",
+          "type": "image",
+          "settings": {
+            "image": "/assets/blender/polocola3.png",
+            "title": {
+              "de": "PoloCola-Dose",
+              "en": "PoloCola Can"
+            },
+            "caption": {
+              "de": "Die Dose eines ausgedachten Getränks",
+              "en": "A can of a fictional beverage"
+            }
+          }
+        },
+        {
+          "id": "b0013",
+          "type": "image",
+          "settings": {
+            "image": "/assets/blender/bottle1.png",
+            "title": {
+              "de": "PoloCola-Flasche",
+              "en": "PoloCola Bottle"
+            },
+            "caption": {
+              "de": "Eine Flasche PoloCola",
+              "en": "A bottle of PoloCola"
+            }
+          }
+        },
+        {
+          "id": "b0014",
+          "type": "image",
+          "settings": {
+            "image": "/assets/blender/bottle2.png",
+            "title": {
+              "de": "PoloCola-Flasche 2",
+              "en": "PoloCola Bottle 2"
+            },
+            "caption": {
+              "de": "Dieselbe PoloCola-Flasche mit anderen Shadern",
+              "en": "The same bottle of PoloCola using different shaders"
+            }
+          }
+        },
+        {
+          "id": "b0015",
+          "type": "image",
+          "settings": {
+            "image": "/assets/blender/Flacon.png",
+            "title": {
+              "de": "Flakon",
+              "en": "Flacon"
+            },
+            "caption": {
+              "de": "Rendering eines Flakons nach einem Vorserien-Design eines echten Produkts",
+              "en": "A render of Flacon based on a pre-production design of a real product"
+            }
+          }
+        },
+        {
+          "id": "b0016",
+          "type": "image",
+          "settings": {
+            "image": "/assets/blender/Towel.png",
+            "title": {
+              "de": "Handtuch",
+              "en": "Towel"
+            },
+            "caption": {
+              "de": "Ein schnelles Rendering eines Handtuchs",
+              "en": "A quick render of a generic towel"
+            }
+          }
+        },
+        {
+          "id": "b0017",
+          "type": "image",
+          "settings": {
+            "image": "/assets/blender/polocola.png",
+            "title": "PoloCola",
+            "caption": ""
+          }
+        }
+      ]
+    }
+  ]
+}

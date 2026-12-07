@@ -1,0 +1,76 @@
+{
+  "general": {
+    "close": "Schließen",
+    "menu": "Menü",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "read_more": "Mehr erfahren",
+    "back_home": "Zur Startseite"
+  },
+  "language": {
+    "label": "Sprache",
+    "switch_to": "Auf {{language}} wechseln",
+    "names": {
+      "de": "Deutsch",
+      "en": "English"
+    }
+  },
+  "gallery": {
+    "zoom": "{{title}} vergrößern",
+    "image": "Bild",
+    "image_n": "Bild {{n}}",
+    "previous_image": "Vorheriges Bild",
+    "next_image": "Nächstes Bild"
+  },
+  "video": {
+    "play": "Abspielen",
+    "pause": "Pause",
+    "mute": "Ton an/aus",
+    "volume": "Lautstärke",
+    "position": "Position",
+    "speed": "Geschwindigkeit",
+    "fullscreen": "Vollbild",
+    "captions": "Untertitel",
+    "miniplayer": "Bild-in-Bild",
+    "theater": "Kinomodus"
+  },
+  "editor": {
+    "choose_image": "Bild auswählen",
+    "choose_video": "Video auswählen"
+  },
+  "roddit": {
+    "design": "Design",
+    "upvote": "Hochwählen",
+    "downvote": "Runterwählen",
+    "score": "{{n}} Punkte",
+    "comments": "{{n}} Kommentare",
+    "share": "Teilen",
+    "save": "Merken",
+    "saved": "Gemerkt",
+    "link_copied": "Link kopiert",
+    "join": "Beitreten",
+    "joined": "Beigetreten",
+    "search": "r/{{community}} durchsuchen",
+    "sort": "Sortieren",
+    "sort_hot": "Hot",
+    "sort_new": "Neu",
+    "sort_top": "Top",
+    "load_more": "Mehr laden",
+    "end": "Du hast alles gesehen. Zeit für eine Pause!",
+    "about": "Über die Community",
+    "members": "Mitglieder",
+    "online": "online",
+    "skin_info": "Du siehst gerade den Skin „{{skin}}“. Gleiche Inhalte, anderes Design – oben umschalten.",
+    "age_now": "gerade eben",
+    "age_hours": "vor {{n}} Std.",
+    "age_days": "vor {{n}} T.",
+    "basic": {
+      "banner": "**** RODDIT BASIC V2 ****",
+      "memory": "64K RAM SYSTEM  38911 BASIC BYTES FREE",
+      "ready": "READY."
+    },
+    "search_results": "{{n}} Treffer für „{{q}}“",
+    "search_none": "Keine Posts gefunden für „{{q}}“.",
+    "search_clear": "Suche löschen"
+  }
+}

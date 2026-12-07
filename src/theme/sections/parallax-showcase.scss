@@ -1,0 +1,19 @@
+.parallax-showcase {
+  &__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgb(0 0 0 / 0.2);
+
+    .tilt-layers {
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  &__text {
+    margin-top: 1rem;
+  }
+}

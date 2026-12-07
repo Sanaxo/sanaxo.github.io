@@ -1,0 +1,212 @@
+// =============================================================================
+//  Video-Galerie
+//  Teil 1: Slider – übernommen aus swiper-with-video-player.scss (Swiper,
+//          Beschreibung) + das Nötigste aus "swiper/css", das vorher die
+//          Swiper-Bibliothek mitbrachte. Änderungen sind mit ÄNDERUNG markiert.
+//  Teil 2: Playlist-Layout
+// =============================================================================
+
+// ---------------------------------------------------------------- Teil 1: Slider
+.VideoSwiper {
+  width: 100%;
+}
+
+.videoswiper-container {
+  position: relative;
+  padding-bottom: 8px;
+}
+
+// ÄNDERUNG: schneidet die Nachbar-Slides ab (kam vorher aus swiper/css)
+.videoswiper-viewport {
+  overflow: hidden;
+}
+
+// ÄNDERUNG: Grundlagen aus swiper/css (Slides nebeneinander, 10px Abstand)
+.videoswiper-container .swiper-wrapper {
+  display: flex;
+  gap: 10px; // spaceBetween: 10
+  transition: transform 300ms ease;
+}
+
+.videoswiper-container .swiper-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.Video__Description {
+  backdrop-filter: blur(5px);
+  width: 100%;
+  text-align: center;
+  padding: 4px;
+  margin-top: 1px;
+  user-select: none;
+
+  @include mobile {
+    padding-bottom: 64px;
+  }
+}
+
+.Video__Description .Description__Heading {
+  font-size: 1.6rem;
+  margin: 0;
+
+  @include mobile {
+    font-size: 1.2rem;
+  }
+}
+
+.Video__Description .Description__Text {
+  margin: 0.25rem 0 0;
+}
+
+.VideoSwiper .swiper-button-prev,
+.VideoSwiper .swiper-button-next {
+  position: absolute;
+  z-index: 50;
+  bottom: -20px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000; // im Original: fill='#000000'
+  cursor: pointer;
+
+  @include mobile {
+    bottom: 0;
+  }
+
+  &:disabled {
+    opacity: 0.35; // ÄNDERUNG: wie .swiper-button-disabled
+    cursor: default;
+  }
+}
+
+.VideoSwiper .swiper-button-prev {
+  left: 5px;
+}
+.VideoSwiper .swiper-button-next {
+  right: 5px;
+}
+
+// Punkte (im Original: Swiper-Pagination "bullets", Farbe schwarz)
+.videoswiper-container .swiper-pagination {
+  --swiper-pagination-color: black;
+  position: unset;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 0 4px;
+}
+
+.swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--swiper-pagination-color);
+  opacity: 0.2;
+  cursor: pointer;
+  transition: opacity 200ms;
+
+  &-active {
+    opacity: 1;
+  }
+}
+
+.video-gallery--slider .Video__Container {
+  border-radius: calc(var(--radius) / 2);
+}
+
+// ---------------------------------------------------------------- Teil 2: Playlist
+.video-gallery {
+  &__layout {
+    display: grid;
+    gap: 1.25rem;
+
+    @include desktop {
+      grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr);
+      align-items: start;
+    }
+  }
+
+  &__main .Video__Container {
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 60px rgb(0 0 0 / 0.2);
+  }
+
+  &__info {
+    margin-top: 0.75rem;
+
+    h3 {
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      color: var(--color-muted);
+    }
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0.5rem !important;
+    list-style: none;
+    max-height: 520px;
+    overflow-y: auto;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.5rem;
+      border: 0;
+      border-radius: calc(var(--radius) * 0.6);
+      background: none;
+      text-align: left;
+      transition: background 150ms;
+
+      &:hover {
+        background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+      }
+
+      &.is-active {
+        background: var(--color-accent);
+        color: var(--color-on-accent);
+      }
+    }
+  }
+
+  &__thumb {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 88px;
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+
+    strong {
+      font-weight: 600;
+    }
+    small {
+      opacity: 0.75;
+    }
+  }
+}

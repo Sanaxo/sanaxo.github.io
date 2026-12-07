@@ -1,0 +1,104 @@
+.hero {
+  --hero-h: 62vh;
+
+  &--small {
+    --hero-h: 42vh;
+  }
+  &--full {
+    --hero-h: calc(100vh - 110px);
+  }
+
+  &__inner {
+    position: relative;
+    display: grid;
+    min-height: max(var(--hero-h), 360px);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgb(0 0 0 / 0.18);
+  }
+
+  &__media {
+    position: absolute !important;
+    inset: 0;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    max-width: 100%;
+    padding: clamp(1.5rem, 5vw, 4rem);
+  }
+
+  &__heading {
+    margin: 0;
+    font-size: calc(clamp(2rem, 7vw, 7rem) * var(--heading-scale) / 100);
+    overflow-wrap: break-word;
+    // weißer Rand + Schatten wie der Hover-Effekt der alten Karten
+    -webkit-text-stroke: 1px rgb(255 255 255 / 0.8);
+    text-shadow: 0 4px 24px rgb(0 0 0 / 0.25);
+  }
+
+  &__text {
+    max-width: 52ch;
+    font-size: 1.15em;
+  }
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  &--align-center &__content {
+    align-items: center;
+    text-align: center;
+    justify-self: center;
+  }
+
+  // -------------------------------------------------- Overlay
+  &--overlay &__content {
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--color-surface) 55%, transparent), transparent 70%);
+  }
+
+  // -------------------------------------------------- Split
+  &--split &__inner {
+    grid-template-columns: 1fr 1fr;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+    gap: 2rem;
+  }
+
+  &--split &__media {
+    position: relative !important;
+    inset: auto;
+    order: 2;
+    min-height: 100%;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 60px rgb(0 0 0 / 0.18);
+  }
+
+  &--split &__content {
+    align-items: flex-start;
+    text-align: left;
+    justify-self: stretch;
+  }
+
+  @include mobile {
+    &--split &__inner {
+      grid-template-columns: 1fr;
+    }
+    &--split &__media {
+      order: 0;
+      min-height: 260px;
+    }
+  }
+}

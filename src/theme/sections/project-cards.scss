@@ -1,0 +1,112 @@
+.project-cards {
+  &__list {
+    display: grid;
+    gap: clamp(1rem, 3vw, 2.25rem);
+  }
+
+  &--grid &__list {
+    @include desktop {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+
+.project-card {
+  @include glass;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: var(--card-h);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.12);
+  transition: filter 150ms ease-in-out, text-shadow 150ms ease-in-out, transform 250ms ease, box-shadow 250ms ease;
+
+  // Hover der alten Startseite: mehr Sättigung + Text-Schatten (siehe Mixin legacy-hover)
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 70px rgb(0 0 0 / 0.22);
+    filter: saturate(1.6);
+    text-shadow: 0 0 7px rgb(0 0 0 / 0.55);
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: calc(clamp(2.2rem, 5vw, 4.6rem) * var(--heading-scale) / 100);
+    -webkit-text-stroke: 1px rgb(255 255 255 / 0.9);
+  }
+
+  &__desc {
+    margin: 0;
+    max-width: 36ch;
+    color: var(--color-muted);
+  }
+
+  &__media {
+    border-left: var(--border-width) solid var(--color-border);
+    border-radius: 0;
+  }
+
+  // Abwechselnd: jede zweite Karte gespiegelt
+  .project-cards--alternate &:nth-child(even) {
+    .project-card__text {
+      order: 2;
+    }
+    .project-card__media {
+      border-left: 0;
+      border-right: var(--border-width) solid var(--color-border);
+    }
+  }
+
+  .project-cards--grid & {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+
+    .project-card__media {
+      order: -1;
+      border-left: 0;
+      border-bottom: var(--border-width) solid var(--color-border);
+    }
+    .project-card__text {
+      padding: 1.25rem;
+    }
+    .project-card__title {
+      font-size: calc(clamp(1.8rem, 3vw, 2.8rem) * var(--heading-scale) / 100);
+    }
+  }
+
+  // Mobile: Bild füllt die Karte, Titel als Balken darüber (wie Legacy < 830px)
+  @include mobile {
+    grid-template-columns: 1fr !important;
+    min-height: calc(var(--card-h) * 0.9);
+
+    &__media {
+      position: absolute !important;
+      inset: 0;
+      border: 0 !important;
+    }
+
+    &__text {
+      position: relative;
+      z-index: 2;
+      align-self: end;
+      order: 2 !important;
+      padding: 0.9rem 1rem;
+      background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+      border-top: var(--border-width) solid var(--color-border);
+    }
+
+    &__title {
+      font-size: 2.2rem !important;
+    }
+  }
+}

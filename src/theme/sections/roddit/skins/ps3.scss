@@ -1,0 +1,223 @@
+// =============================================================================
+//  Roddit-Skin: PS3 – angelehnt an das Konsolen-Menü (XMB) der PlayStation 3:
+//  blauer Farbverlauf, langsam fließende Lichtwellen, dünne Schrift,
+//  leuchtende Auswahl, Uhrzeit oben rechts.
+// =============================================================================
+.roddit-app--ps3 {
+  --r-bg: rgb(255 255 255 / 0.06);
+  --r-surface: rgb(255 255 255 / 0.07);
+  --r-text: #f3f7ff;
+  --r-muted: rgb(214 226 255 / 0.68);
+  --r-line: rgb(255 255 255 / 0.14);
+  --r-accent: #9fd6ff;
+  --r-accent-soft: rgb(159 214 255 / 0.18);
+  --r-up: #ffffff;
+  --r-down: #9fd6ff;
+  --r-radius: 4px;
+  --r-font: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+  font-weight: 300;
+  background: linear-gradient(160deg, #1d63c7 0%, #0b3a8c 40%, #061f55 75%, #020b24 100%);
+  background-size: 200% 200%;
+  animation: ps3-sky 30s ease-in-out infinite alternate;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+
+  // Die fließenden Wellen: zwei halbtransparente Kurven, die langsam wandern
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    left: 0;
+    right: 0;
+    top: 38%;
+    height: 220px;
+    pointer-events: none;
+    background-repeat: repeat-x;
+    background-size: 1200px 220px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='220' viewBox='0 0 1200 220'%3E%3Cpath d='M0 120 C 200 40 400 200 600 110 S 1000 30 1200 120' fill='none' stroke='white' stroke-opacity='0.35' stroke-width='2'/%3E%3Cpath d='M0 140 C 220 70 420 210 620 130 S 1010 60 1200 140' fill='none' stroke='white' stroke-opacity='0.18' stroke-width='1.5'/%3E%3C/svg%3E");
+    filter: blur(0.4px) drop-shadow(0 0 6px rgb(180 220 255 / 0.6));
+    animation: ps3-wave 26s linear infinite;
+  }
+
+  &::after {
+    top: 44%;
+    opacity: 0.6;
+    transform: scaleY(-0.8);
+    animation-duration: 38s;
+    animation-direction: reverse;
+  }
+
+  .roddit-app__topbar {
+    position: static;
+    background: transparent;
+    border: 0;
+    padding: 1rem 1.5rem 0.5rem;
+  }
+
+  .roddit-logo {
+    font-weight: 300;
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .roddit-logo__mark {
+    background: transparent;
+    border: 2px solid #fff;
+    box-shadow: 0 0 12px rgb(160 210 255 / 0.8);
+    font-weight: 300;
+  }
+
+  // Suche als leuchtende Glas-Leiste
+  .roddit-app__search {
+    max-width: 360px;
+    margin-left: auto;
+    background: rgb(255 255 255 / 0.1);
+    border-color: rgb(255 255 255 / 0.3);
+    color: #fff;
+
+    &:focus-within {
+      border-color: #fff;
+      box-shadow: 0 0 16px rgb(160 210 255 / 0.6);
+    }
+  }
+
+  .roddit-app__search-clear {
+    background: rgb(255 255 255 / 0.2);
+    color: #fff;
+  }
+
+  .roddit-app__clock {
+    margin-left: 0;
+  }
+
+  .roddit-app__results {
+    border-color: rgb(255 255 255 / 0.3);
+
+    button {
+      color: #fff;
+    }
+  }
+
+  mark {
+    background: rgb(160 210 255 / 0.35);
+    box-shadow: 0 0 8px rgb(160 210 255 / 0.6);
+  }
+
+  .roddit-app__clock {
+    display: block;
+    font-size: 1.15rem;
+    letter-spacing: 0.06em;
+  }
+
+  .roddit-app__banner {
+    padding: 0.5rem 1.5rem 1rem;
+  }
+
+  .roddit-app__icon {
+    background: rgb(255 255 255 / 0.12);
+    border: 1px solid rgb(255 255 255 / 0.4);
+    box-shadow: 0 0 18px rgb(160 210 255 / 0.5);
+  }
+
+  .roddit-app__community strong {
+    font-weight: 300;
+    font-size: 1.6rem;
+  }
+
+  .roddit-app__join {
+    background: rgb(255 255 255 / 0.1);
+    border-color: rgb(255 255 255 / 0.5);
+    color: #fff;
+    font-weight: 400;
+
+    &.is-joined {
+      box-shadow: 0 0 14px rgb(160 210 255 / 0.7);
+    }
+  }
+
+  // Sortierung als Kategorie-Leiste mit großen Symbolen
+  .roddit-app__sort {
+    justify-content: center;
+    gap: 1.5rem;
+    background: transparent;
+    border: 0;
+
+    button {
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.5rem 1rem;
+      color: rgb(255 255 255 / 0.55);
+      font-weight: 300;
+      border-radius: 0;
+      transition: color 200ms, transform 200ms;
+
+      &.is-active {
+        background: transparent;
+        color: #fff;
+        transform: scale(1.12);
+        text-shadow: 0 0 10px rgb(160 210 255 / 0.9);
+      }
+    }
+  }
+
+  .roddit-app__sort-icon {
+    font-size: 1.6rem;
+  }
+
+  .roddit-app__card {
+    background: rgb(0 10 40 / 0.35);
+    backdrop-filter: blur(6px);
+  }
+
+  .roddit-post {
+    border-color: transparent;
+    background: transparent;
+    transition: background 250ms, box-shadow 250ms, border-color 250ms;
+
+    &:hover {
+      border-color: rgb(255 255 255 / 0.35);
+      background: rgb(255 255 255 / 0.08);
+      box-shadow: 0 0 24px rgb(140 200 255 / 0.35);
+    }
+  }
+
+  .roddit-post__votes {
+    background: transparent;
+  }
+
+  .roddit-post__title {
+    font-weight: 400;
+    font-size: 1.25rem;
+  }
+
+  .roddit-post__media {
+    background: rgb(0 0 0 / 0.35);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+  }
+
+  .roddit-app__more button,
+  .roddit-app__toast {
+    background: rgb(0 10 40 / 0.6);
+    border: 1px solid rgb(255 255 255 / 0.35);
+    color: #fff;
+  }
+}
+
+@keyframes ps3-sky {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes ps3-wave {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: -1200px;
+  }
+}

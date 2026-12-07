@@ -1,0 +1,120 @@
+{
+  "title": {
+    "de": "2D-Bilder",
+    "en": "2D Images"
+  },
+  "navLabel": {
+    "de": "2D-Bilder",
+    "en": "2D Images"
+  },
+  "description": {
+    "de": "2D-Bilder",
+    "en": "2D Images"
+  },
+  "showInNav": true,
+  "sections": [
+    {
+      "id": "s000s",
+      "type": "gallery",
+      "settings": {
+        "heading": {
+          "de": "2D-Bilder",
+          "en": "2D Images"
+        },
+        "text": {
+          "de": "Fertige digitale Bilder.",
+          "en": "Finished digital images."
+        },
+        "style": "grid",
+        "columns": 3,
+        "ratio": "4 / 5",
+        "show_titles": true,
+        "lightbox": true
+      },
+      "blocks": [
+        {
+          "id": "b000t",
+          "type": "image",
+          "settings": {
+            "image": "/assets/2d/26.03.21-1252.png",
+            "title": "TestSketch",
+            "caption": {
+              "de": "Mit einem 3D-Modell als Referenz",
+              "en": "Using a 3D model as reference"
+            }
+          }
+        },
+        {
+          "id": "b000u",
+          "type": "image",
+          "settings": {
+            "image": "/assets/2d/Inktober.png",
+            "title": "Inktober",
+            "caption": {
+              "de": "Ein Halloween-Bild, gezeichnet im Oktober",
+              "en": "A halloween image drawn during Oktober"
+            }
+          }
+        },
+        {
+          "id": "b000v",
+          "type": "image",
+          "settings": {
+            "image": "/assets/2d/git-flame-frame.png",
+            "title": "Git Flame",
+            "caption": {
+              "de": "Gemacht für einen Freund, der Frontend-Entwickler ist",
+              "en": "This was made for a friend who is a front-end developer"
+            }
+          }
+        },
+        {
+          "id": "b000w",
+          "type": "image",
+          "settings": {
+            "image": "/assets/2d/bob-ross-s4E9-cool-waters.png",
+            "title": "Cool Waters",
+            "caption": {
+              "de": "Entstanden beim Mitmalen einer Folge von Bob Ross' „The Joy of Painting“ – digital statt analog",
+              "en": "This image was made following along an episode of Bob Ross' show The Joy of Painting, using digital tools rather than analog ones"
+            }
+          }
+        },
+        {
+          "id": "b000x",
+          "type": "image",
+          "settings": {
+            "image": "/assets/2d/new34-slack.png",
+            "title": "Slack",
+            "caption": {
+              "de": "Ein Bild nach einer analogen Skizze von mir",
+              "en": "An image based on an analog sketch I made"
+            }
+          }
+        },
+        {
+          "id": "b000y",
+          "type": "image",
+          "settings": {
+            "image": "/assets/2d/Diaramme-Skyscraper-prototype.png",
+            "title": "Skyscraper",
+            "caption": {
+              "de": "Diorama-Prototyp",
+              "en": "Diorama prototype"
+            }
+          }
+        },
+        {
+          "id": "b000z",
+          "type": "image",
+          "settings": {
+            "image": "/assets/2d/Schulung-09.08.21.png",
+            "title": "CharacterTest",
+            "caption": ""
+          }
+        }
+      ]
+    }
+  ],
+  "navOrder": 2
+}

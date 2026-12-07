@@ -1,0 +1,377 @@
+// =============================================================================
+//  Roddit-Skin: Win98 – Desktop der späten 90er:
+//  türkiser Desktop, graue Fenster mit 3D-Kanten, blaue Titelleiste,
+//  Taskleiste mit Start-Knopf und Uhr.
+// =============================================================================
+$w98-face: #c0c0c0;
+$w98-light: #ffffff;
+$w98-light2: #dfdfdf;
+$w98-shadow: #808080;
+$w98-dark: #0a0a0a;
+$w98-blue: #000080;
+$w98-desktop: #008080;
+
+// Hervorstehende Kante (Knöpfe, Fenster)
+@mixin w98-raised {
+  box-shadow:
+    inset -1px -1px $w98-dark,
+    inset 1px 1px $w98-light,
+    inset -2px -2px $w98-shadow,
+    inset 2px 2px $w98-light2;
+}
+
+// Eingelassene Kante (Eingabefelder, Bildrahmen, gedrückte Knöpfe)
+@mixin w98-sunken {
+  box-shadow:
+    inset -1px -1px $w98-light,
+    inset 1px 1px $w98-shadow,
+    inset -2px -2px $w98-light2,
+    inset 2px 2px $w98-dark;
+}
+
+.roddit-app--win98 {
+  --r-bg: #{$w98-face};
+  --r-surface: #{$w98-face};
+  --r-text: #000000;
+  --r-muted: #404040;
+  --r-line: #{$w98-shadow};
+  --r-accent: #{$w98-blue};
+  --r-accent-soft: transparent;
+  --r-up: #{$w98-blue};
+  --r-down: #800000;
+  --r-radius: 0;
+  --r-font: Tahoma, 'MS Sans Serif', 'Segoe UI', Verdana, sans-serif;
+
+  font-size: 13px;
+  background: $w98-desktop;
+  padding: 14px 14px 0;
+
+  @include mobile {
+    padding: 6px 6px 0;
+
+    .roddit-app__taskbar {
+      margin: 6px -6px 0;
+    }
+  }
+
+  * {
+    border-radius: 0 !important;
+  }
+
+  // ------------------------------------------------ Fenster
+  .roddit-app__chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 3px 3px 3px 6px;
+    background: linear-gradient(90deg, $w98-blue, #1084d0);
+    color: #fff;
+    font-weight: 700;
+    border: 3px solid $w98-face;
+    border-bottom: 0;
+    @include w98-raised;
+  }
+
+  .roddit-app__chrome-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .roddit-app__chrome-buttons {
+    display: flex;
+    gap: 2px;
+
+    span {
+      display: grid;
+      place-items: center;
+      width: 16px;
+      height: 14px;
+      background: $w98-face;
+      color: #000;
+      font-size: 10px;
+      line-height: 1;
+      @include w98-raised;
+    }
+
+    span:last-child {
+      margin-left: 2px;
+    }
+  }
+
+  .roddit-app__screen {
+    background: $w98-face;
+    border: 3px solid $w98-face;
+    border-top: 0;
+    padding: 2px;
+    @include w98-raised;
+
+    // Klassische Scrollbalken
+    &::-webkit-scrollbar {
+      width: 16px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: repeating-conic-gradient($w98-face 0 25%, $w98-light 0 50%) 0 0 / 2px 2px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $w98-face;
+      @include w98-raised;
+    }
+  }
+
+  .roddit-logo__mark {
+    width: 16px;
+    height: 16px;
+    background: #ff5414;
+    font-size: 11px;
+    border-radius: 50% !important;
+  }
+
+  // ------------------------------------------------ Menü-/Adressleiste
+  .roddit-app__topbar {
+    gap: 0.5rem;
+    padding: 4px 6px;
+    background: $w98-face;
+    border-bottom: 1px solid $w98-shadow;
+  }
+
+  .roddit-logo {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  // Adressleiste
+  .roddit-app__search {
+    max-width: none;
+    padding: 2px 4px;
+    border: 0;
+    background: #fff;
+    color: #000;
+    font-size: 13px;
+    @include w98-sunken;
+
+    &:focus-within {
+      border: 0;
+    }
+
+    input::placeholder {
+      color: #808080;
+    }
+  }
+
+  .roddit-app__search-clear {
+    width: 18px;
+    height: 16px;
+    padding: 0;
+    font-size: 11px;
+  }
+
+  .roddit-app__results {
+    border: 0;
+    background: #ffffe1;
+    color: #000;
+    outline: 1px solid #000;
+  }
+
+  mark {
+    background: $w98-blue;
+    color: #fff;
+  }
+
+  // ------------------------------------------------ Inhalt
+  .roddit-app__banner {
+    margin: 6px;
+    padding: 8px 10px;
+    background: $w98-face;
+    border: 0;
+    @include w98-raised;
+  }
+
+  .roddit-app__icon {
+    width: 40px;
+    height: 40px;
+    background: $w98-blue;
+    font-size: 1rem;
+  }
+
+  .roddit-app__community strong {
+    font-size: 1.1rem;
+  }
+
+  .roddit-app__layout {
+    padding: 0 6px 10px;
+    gap: 8px;
+  }
+
+  // Alle Knöpfe im 3D-Look
+  button,
+  .roddit-app__join,
+  .roddit-app__more button {
+    padding: 4px 12px;
+    border: 0;
+    background: $w98-face;
+    color: #000;
+    font-weight: 400;
+    @include w98-raised;
+
+    &:active,
+    &.is-active,
+    &.is-joined,
+    &[aria-pressed='true'] {
+      @include w98-sunken;
+      background: repeating-conic-gradient($w98-face 0 25%, $w98-light2 0 50%) 0 0 / 2px 2px;
+    }
+
+    &:focus-visible {
+      outline: 1px dotted #000;
+      outline-offset: -5px;
+    }
+  }
+
+  .roddit-app__sort {
+    padding: 4px;
+    gap: 4px;
+    background: $w98-face;
+    border: 0;
+
+    button {
+      font-weight: 400;
+      color: #000;
+    }
+  }
+
+  .roddit-app__card {
+    border: 0;
+    background: $w98-face;
+    @include w98-raised;
+
+    h4 {
+      margin: -1rem -1rem 0.75rem;
+      padding: 3px 6px;
+      background: linear-gradient(90deg, $w98-blue, #1084d0);
+      color: #fff;
+      font-size: 12px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+  }
+
+  .roddit-app__stats strong {
+    font-size: 13px;
+  }
+
+  // Post = kleines Fenster
+  .roddit-post {
+    border: 0;
+    background: $w98-face;
+    padding: 3px;
+    @include w98-raised;
+
+    &:hover {
+      border: 0;
+    }
+  }
+
+  .roddit-post__votes {
+    background: transparent;
+    gap: 3px;
+    font-weight: 700;
+  }
+
+  .roddit-post__vote {
+    width: 22px;
+    height: 20px;
+    padding: 0;
+    font-size: 9px;
+  }
+
+  .roddit-post__body {
+    padding: 4px 8px 4px 4px;
+  }
+
+  .roddit-post__title {
+    font-size: 14px;
+  }
+
+  .roddit-post__user {
+    color: $w98-blue;
+    text-decoration: underline;
+  }
+
+  .roddit-post__flair {
+    background: #ffffe1;
+    color: #000;
+    border: 1px solid #000;
+  }
+
+  .roddit-post__media {
+    background: #fff;
+    padding: 3px;
+    @include w98-sunken;
+  }
+
+  .roddit-post__action {
+    padding: 2px 8px;
+    font-size: 12px;
+  }
+
+  span.roddit-post__action {
+    box-shadow: none;
+    background: none;
+  }
+
+  .roddit-app__end {
+    color: #000;
+  }
+
+  .roddit-app__toast {
+    background: #ffffe1;
+    color: #000;
+    border: 1px solid #000;
+  }
+
+  // ------------------------------------------------ Taskleiste
+  .roddit-app__taskbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 14px -14px 0;
+    padding: 3px 4px;
+    background: $w98-face;
+    border-top: 1px solid $w98-light2;
+    box-shadow: inset 0 1px $w98-light;
+  }
+
+  .roddit-app__start {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    font-weight: 700;
+    @include w98-raised;
+  }
+
+  .roddit-app__task {
+    flex: 0 1 180px;
+    padding: 2px 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: repeating-conic-gradient($w98-face 0 25%, $w98-light 0 50%) 0 0 / 2px 2px;
+    font-weight: 700;
+    @include w98-sunken;
+  }
+
+  .roddit-app__tray {
+    margin-left: auto;
+    padding: 2px 10px;
+    @include w98-sunken;
+  }
+}

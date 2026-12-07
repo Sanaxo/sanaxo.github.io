@@ -1,0 +1,36 @@
+// =============================================================================
+//  Roddit-Skin: Standard – ein modernes Forum, hell, Orange als Akzent.
+//  Vorlage für eigene Skins: Variablen setzen, Details überschreiben.
+// =============================================================================
+.roddit-app--standard {
+  --r-bg: #dae0e6;
+  --r-surface: #ffffff;
+  --r-text: #1a1a1b;
+  --r-muted: #6f7375;
+  --r-line: #d3d6da;
+  --r-accent: #ff5414;
+  --r-accent-soft: #ffe4d9;
+  --r-up: #ff5414;
+  --r-down: #6a5cff;
+  --r-radius: 8px;
+  --r-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+
+  // Community-Banner mit farbigem Titelstreifen
+  .roddit-app__banner {
+    padding-top: 70px;
+    background: linear-gradient(135deg, var(--r-accent), #ff9a3c) top / 100% 64px no-repeat, var(--r-surface);
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--r-line);
+  }
+
+  .roddit-app__icon {
+    margin-top: -28px;
+    border: 4px solid var(--r-surface);
+    width: 72px;
+    height: 72px;
+  }
+
+  .roddit-post__media {
+    background: #f1f2f3;
+  }
+}

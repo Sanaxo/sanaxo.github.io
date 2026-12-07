@@ -1,0 +1,178 @@
+.section-header {
+  position: relative;
+  z-index: 50;
+}
+
+// Sticky muss an der äußeren Header-Gruppe sitzen (<header class="section-group--header">)
+.section-group--header:has(.site-header.is-sticky) {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.site-header {
+  padding-block: 0.75rem;
+  transition: padding 200ms ease;
+
+  &__inner {
+    @include glass;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 60px;
+    padding: 0.4rem 0.6rem 0.4rem 1.4rem;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.08);
+  }
+
+  &.is-scrolled &__inner {
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.18);
+  }
+
+  &__logo {
+    @include heading-font;
+    flex: 0 0 auto; // Logo nie abschneiden (auf dem Handy siehe unten)
+    min-width: 0;
+    font-size: clamp(1.15rem, 5vw, 1.7rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    img {
+      width: auto;
+    }
+  }
+
+  &__icon {
+    width: 1.1em;
+    height: 1.1em;
+    object-fit: contain;
+  }
+
+  &__nav {
+    flex: 1;
+    min-width: 0;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap; // bei vielen Seiten lieber umbrechen als abschneiden
+      align-items: center;
+      gap: 0.25rem clamp(0.8rem, 1.6vw, 1.6rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    &.align-right ul {
+      justify-content: flex-end;
+    }
+    &.align-center ul {
+      justify-content: center;
+    }
+    &.align-spread ul {
+      justify-content: space-evenly;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      padding: 0.5rem 0.1rem;
+      font-family: var(--font-heading);
+      font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      @include clickable; // am Ende, wegen verschachtelter Regeln
+    }
+  }
+
+  &__lang {
+    flex: 0 0 auto;
+  }
+
+  &__toggle {
+    display: none;
+    margin-left: 0.5rem;
+    width: 44px;
+    height: 44px;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    font-size: 18px;
+    place-items: center;
+  }
+
+  &__overlay {
+    display: none;
+  }
+
+  // ------------------------------------------------ Tablet & Handy: Drawer
+  @include below-desktop {
+    // backdrop-filter würde das fixierte Drawer-Menü "einsperren" → auf Mobile aus
+    &__inner {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+    }
+
+    &__toggle {
+      display: grid;
+      position: relative;
+      z-index: 3;
+    }
+
+    &__lang {
+      margin-left: auto;
+    }
+
+    &__logo {
+      flex: 0 1 auto;
+    }
+
+    // ohne Sprachumschalter schiebt der Button sich selbst nach rechts
+    &__logo + &__nav + &__toggle {
+      margin-left: auto;
+    }
+
+    &__nav {
+      position: fixed;
+      z-index: 2;
+      inset: 0 auto 0 0;
+      width: min(80vw, 320px);
+      padding: 6rem 2rem 2rem;
+      background: var(--color-surface);
+      border-right: var(--border-width) solid var(--color-border);
+      transform: translateX(-102%);
+      transition: transform 220ms ease-in-out;
+
+      ul {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 0.5rem;
+      }
+
+      a {
+        font-size: 1.6rem;
+      }
+    }
+
+    &__overlay {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: rgb(0 0 0 / 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms;
+    }
+
+    &.is-open &__nav {
+      transform: none;
+    }
+
+    &.is-open &__overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}

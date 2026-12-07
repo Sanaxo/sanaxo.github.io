@@ -1,0 +1,57 @@
+// Nur in der CMS-Vorschau: Umrandungen beim Hovern / Auswählen (wie Shopify)
+
+.site--editor {
+  [data-section-id] {
+    position: relative;
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    transition: outline-color 120ms;
+    cursor: pointer;
+
+    &:hover {
+      outline-color: rgb(119 132 190 / 0.55);
+    }
+
+    &:hover::before {
+      content: attr(data-section-type);
+      position: absolute;
+      z-index: 60;
+      top: 0;
+      left: 0;
+      padding: 2px 8px;
+      background: #7784be;
+      color: #fff;
+      font: 600 11px/1.6 system-ui, sans-serif;
+      letter-spacing: 0.04em;
+      border-bottom-right-radius: 6px;
+      pointer-events: none;
+    }
+  }
+
+  [data-block-id]:hover {
+    outline: 1px dashed rgb(119 132 190 / 0.9);
+    outline-offset: 2px;
+  }
+
+  .pb-selected {
+    outline: 2px solid #7784be !important;
+    outline-offset: -2px;
+  }
+
+  [data-block-id].pb-selected {
+    outline-offset: 2px;
+  }
+
+  // leere Gruppen im Editor sichtbar machen
+  .section-group:empty {
+    min-height: 0;
+  }
+}
+
+.pb-preview-loading {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  font: 14px system-ui, sans-serif;
+  color: #777;
+}

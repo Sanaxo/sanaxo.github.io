@@ -1,0 +1,164 @@
+{
+  "title": "Javascript",
+  "navLabel": "Javascript",
+  "description": {
+    "de": "JavaScript-Experimente",
+    "en": "JavaScript experiments"
+  },
+  "showInNav": true,
+  "navOrder": 4,
+  "sections": [
+    {
+      "id": "s0018",
+      "type": "parallax-showcase",
+      "settings": {
+        "heading": {
+          "de": "Parallax-Effekt-Demo",
+          "en": "Parallax Effect Demo"
+        },
+        "background": "/assets/javascript/background.png",
+        "foreground": "/assets/javascript/foreground.png",
+        "depth": 2,
+        "mode": "element",
+        "text": {
+          "de": "Vorder- und Hintergrund bewegen sich abhängig von der Mausposition – nur solange die Maus über dem Bild ist. Ist ein Lagesensor vorhanden (Handy), wird stattdessen die Geräteneigung benutzt.\n\nDie Position wird als CSS-Variable gesetzt, die eigentliche Bewegung passiert per CSS-Transform.",
+          "en": "Foreground and background move depending on the mouse position – only while the mouse is over the image. If a motion sensor is available (phone), the device tilt is used instead.\n\nThe position is set as a CSS variable; the actual movement happens via CSS transforms."
+        }
+      },
+      "blocks": []
+    },
+    {
+      "id": "s0019",
+      "type": "video-gallery",
+      "settings": {
+        "heading": {
+          "de": "Video-Player",
+          "en": "Video Player"
+        },
+        "text": {
+          "de": "Ein eigener Video-Player mit meinen Gaming-Highlights. Das Video-Element ist die einzige Quelle der Wahrheit – jedes UI-Element hört nur darauf, was das Video gerade macht.",
+          "en": "A custom video player featuring some of my gaming highlights. The video element is the single source of truth – every UI element just listens to what the video is doing."
+        },
+        "autoplay_next": true,
+        "layout": "slider"
+      },
+      "blocks": [
+        {
+          "id": "b001a",
+          "type": "video",
+          "settings": {
+            "video": "https://sanaxo.github.io/src/assets/videos/Destiny2Clip1.mp4",
+            "poster": "",
+            "title": {
+              "de": "Einen Super in einem Schmelztiegel-Match ausschalten",
+              "en": "Shutting down a Super in a Crucible match"
+            },
+            "subtitle": "Destiny 2",
+            "preview": "/assets/videos/preview/Destiny2Clip1"
+          }
+        },
+        {
+          "id": "b001b",
+          "type": "video",
+          "settings": {
+            "video": "https://sanaxo.github.io/src/assets/videos/RocketLeagueClip1.mp4",
+            "poster": "",
+            "title": {
+              "de": "Zwei Gegner ausspielen und ein Tor schießen",
+              "en": "Outplaying 2 opponents to score a goal"
+            },
+            "subtitle": "Rocket League",
+            "preview": "/assets/videos/preview/RocketLeagueClip1"
+          }
+        },
+        {
+          "id": "b001c",
+          "type": "video",
+          "settings": {
+            "video": "https://sanaxo.github.io/src/assets/videos/OverwatchClip1.mp4",
+            "poster": "",
+            "title": {
+              "de": "Ein Fünffach-Kill durch zwei koordinierte Ultimates",
+              "en": "Landing a quintuple kill by coordinating two ultimates"
+            },
+            "subtitle": "Overwatch",
+            "preview": "/assets/videos/preview/OverwatchClip1"
+          }
+        },
+        {
+          "id": "b001d",
+          "type": "video",
+          "settings": {
+            "video": "https://sanaxo.github.io/src/assets/videos/OverwatchClip2.mp4",
+            "poster": "",
+            "title": {
+              "de": "Einen Junkrat aus der Luft fischen",
+              "en": "Fishing a Junkrat out of the air"
+            },
+            "subtitle": "Overwatch",
+            "preview": "/assets/videos/preview/OverwatchClip2"
+          }
+        },
+        {
+          "id": "b001e",
+          "type": "video",
+          "settings": {
+            "video": "https://sanaxo.github.io/src/assets/videos/WipeOut.mp4",
+            "poster": "",
+            "title": {
+              "de": "Zu nah an die Sonne geboostet",
+              "en": "Boosting too close to the sun"
+            },
+            "subtitle": "Wipeout Omega Collection",
+            "preview": "/assets/videos/preview/WipeOut"
+          }
+        },
+        {
+          "id": "b001f",
+          "type": "video",
+          "settings": {
+            "video": "https://sanaxo.github.io/src/assets/videos/KHIII-Vanitas.mp4",
+            "poster": "",
+            "title": {
+              "de": "Vanitas auf dem höchsten Schwierigkeitsgrad besiegt",
+              "en": "Beating Vanitas on the highest difficulty"
+            },
+            "subtitle": "Kingdom Hearts III",
+            "preview": "/assets/videos/preview/KHIII-Vanitas"
+          }
+        },
+        {
+          "id": "b001g",
+          "type": "video",
+          "settings": {
+            "video": "https://sanaxo.github.io/src/assets/videos/KHIII-Xion.mp4",
+            "poster": "",
+            "title": {
+              "de": "Xion mit dem Königsschlüssel auf dem höchsten Schwierigkeitsgrad besiegt",
+              "en": "Beating Xion with Kingdom Key on the highest difficulty"
+            },
+            "subtitle": "Kingdom Hearts III",
+            "preview": "/assets/videos/preview/KHIII-Xion"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s001h",
+      "type": "fire-banner",
+      "settings": {
+        "heading": "Doom Fire",
+        "subheading": {
+          "de": "Canvas-Experiment",
+          "en": "Canvas experiment"
+        },
+        "height": 260,
+        "resolution": 5,
+        "cooling": 2,
+        "wind": 2,
+        "fps": 30
+      },
+      "blocks": []
+    }
+  ]
+}

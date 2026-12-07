@@ -1,0 +1,162 @@
+{
+  "title": "Sketches",
+  "navLabel": "Sketches",
+  "description": "Sketches",
+  "showInNav": true,
+  "sections": [
+    {
+      "id": "s000f",
+      "type": "gallery",
+      "settings": {
+        "heading": "Sketches",
+        "text": {
+          "de": "Skizzen, Studien und Zeichnungen zwischendurch.",
+          "en": "Sketches, studies and drawings made in between."
+        },
+        "style": "masonry",
+        "columns": 3,
+        "ratio": "4 / 5",
+        "show_titles": true,
+        "lightbox": true
+      },
+      "blocks": [
+        {
+          "id": "b000g",
+          "type": "image",
+          "settings": {
+            "image": "/assets/sketches/23.04.20.2.png",
+            "title": "Noel",
+            "caption": {
+              "de": "Eine Skizze von Noel aus BlazBlue",
+              "en": "A sketch made based on Noel from BlazBlue"
+            }
+          }
+        },
+        {
+          "id": "b000h",
+          "type": "image",
+          "settings": {
+            "image": "/assets/sketches/Xion-twitter.png",
+            "title": "Xion",
+            "caption": {
+              "de": "Skizze nach einem Manga",
+              "en": "Sketch made from Manga"
+            }
+          }
+        },
+        {
+          "id": "b000i",
+          "type": "image",
+          "settings": {
+            "image": "/assets/sketches/23.06.19.png",
+            "title": "Orange",
+            "caption": {
+              "de": "Skizze, entstanden beim YouTube-Schauen",
+              "en": "Sketch made while watching Youtube Videos"
+            }
+          }
+        },
+        {
+          "id": "b000j",
+          "type": "image",
+          "settings": {
+            "image": "/assets/sketches/30.04.20.png",
+            "title": "Red",
+            "caption": {
+              "de": "Eine Skizze gegen die Langeweile beim Warten",
+              "en": "A sketch made to kill time while waiting"
+            }
+          }
+        },
+        {
+          "id": "b000k",
+          "type": "image",
+          "settings": {
+            "image": "/assets/sketches/23.08.22.png",
+            "title": "CodeVein",
+            "caption": {
+              "de": "Eine Skizze nach einem Screenshot aus Code Vein",
+              "en": "A sketch based on a screenshot of Code Vein"
+            }
+          }
+        },
+        {
+          "id": "b000l",
+          "type": "image",
+          "settings": {
+            "image": "/assets/sketches/Avatar-Manga-Test2.png",
+            "title": "MangaTest",
+            "caption": {
+              "de": "Skizze mit Techniken aus einem Buch übers Manga-Zeichnen",
+              "en": "Sketch made using techniques from a book on how to draw manga"
+            }
+          }
+        },
+        {
+          "id": "b000m",
+          "type": "image",
+          "settings": {
+            "image": "/assets/sketches/Cintiq-001.png",
+            "title": "CintiqTest",
+            "caption": {
+              "de": "Eine digitale Skizze nach einer älteren analogen Skizze",
+              "en": "A digital Sketch based of an analog sketch I made some time ago"
+            }
+          }
+        },
+        {
+          "id": "b000n",
+          "type": "image",
+          "settings": {
+            "image": "/assets/sketches/meeting-26-05.png",
+            "title": "Meeting",
+            "caption": {
+              "de": "Skizze, während ein Spiel heruntergeladen wurde",
+              "en": "Sketch made while waiting for a game to finish downloading"
+            }
+          }
+        },
+        {
+          "id": "b000o",
+          "type": "image",
+          "settings": {
+            "image": "/assets/sketches/Manga-teste2.png",
+            "title": "Manga Test 2",
+            "caption": ""
+          }
+        },
+        {
+          "id": "b000p",
+          "type": "image",
+          "settings": {
+            "image": "/assets/sketches/Zeichnungen.png",
+            "title": {
+              "de": "Zeichnungen",
+              "en": "Drawings"
+            },
+            "caption": ""
+          }
+        },
+        {
+          "id": "b000q",
+          "type": "image",
+          "settings": {
+            "image": "/assets/sketches/29.8.22.png",
+            "title": "29.8.22",
+            "caption": ""
+          }
+        },
+        {
+          "id": "b000r",
+          "type": "image",
+          "settings": {
+            "image": "/assets/sketches/30.11.png",
+            "title": "30.11",
+            "caption": ""
+          }
+        }
+      ]
+    }
+  ],
+  "navOrder": 1
+}
