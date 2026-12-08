@@ -35,7 +35,8 @@
         "batch": 5,
         "members_min": 20000,
         "members_max": 90000,
-        "online_percent": 5
+        "online_percent": 5,
+        "layout": "framed"
       },
       "blocks": [
         {
@@ -511,6 +512,906 @@
             "upvotes": 20500,
             "comments": 640,
             "age_hours": 170
+          }
+        },
+        {
+          "id": "bnew1w6i1",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Mein Gesicht, wenn jemand „ist doch nur ein kleiner Bug“ sagt",
+              "en": "My face when someone says \"it's just a small bug\""
+            },
+            "text": {
+              "de": "Haare: in Flammen. Geduld: in Flammen. Deployment am Freitag: ebenfalls in Flammen.",
+              "en": "Hair: on fire. Patience: on fire. Friday deployment: also on fire."
+            },
+            "image": "/assets/roddit/240839_s.gif",
+            "video": "",
+            "username": "olympus_hr_dept",
+            "avatar": "",
+            "flair": {
+              "de": "Humor",
+              "en": "Humor"
+            },
+            "upvotes": 15400,
+            "comments": 312,
+            "age_hours": 4
+          }
+        },
+        {
+          "id": "bnew2w6i1",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Die Kätzchen haben den Laserpointer entdeckt",
+              "en": "The kittens have discovered the laser pointer"
+            },
+            "text": {
+              "de": "Sieben Köpfe, ein Gehirn. Choreografie besser als jede Boyband.",
+              "en": "Seven heads, one brain. Better choreography than any boy band."
+            },
+            "image": "/assets/roddit/262589_s.gif",
+            "video": "",
+            "username": "synchronized_whiskers",
+            "avatar": "",
+            "flair": {
+              "de": "Tiere",
+              "en": "Animals"
+            },
+            "upvotes": 28700,
+            "comments": 604,
+            "age_hours": 6
+          }
+        },
+        {
+          "id": "bnew3w6i1",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Mein Abendgebet nach jedem Online-Match",
+              "en": "My evening prayer after every online match"
+            },
+            "text": {
+              "de": "Herr, gib mir die Kraft, Leute übers Internet zu hauen. Oder zumindest besseren Ping.",
+              "en": "Lord, grant me the power to punch people over the internet. Or at least better ping."
+            },
+            "image": "/assets/roddit/271096_b.jpg",
+            "video": "",
+            "username": "keyboard_samurai_07",
+            "avatar": "",
+            "flair": {
+              "de": "Anime",
+              "en": "Anime"
+            },
+            "upvotes": 9100,
+            "comments": 233,
+            "age_hours": 9
+          }
+        },
+        {
+          "id": "bnew4w6i1",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Honkers gonna honk",
+              "en": "Honkers gonna honk"
+            },
+            "text": {
+              "de": "Man kann sie nicht aufhalten. Man kann ihnen nur Platz machen.",
+              "en": "You cannot stop them. You can only get out of their way."
+            },
+            "image": "/assets/roddit/275771_b.jpg",
+            "video": "",
+            "username": "goose_whisperer",
+            "avatar": "",
+            "flair": {
+              "de": "Anime",
+              "en": "Anime"
+            },
+            "upvotes": 6200,
+            "comments": 87,
+            "age_hours": 12
+          }
+        },
+        {
+          "id": "bnew5w6i1",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Lieferfahrer hatte einen Unfall – die Polizei hat die Pizza zu Ende geliefert",
+              "en": "Delivery driver had an accident – the police finished delivering the pizza"
+            },
+            "text": {
+              "de": "Dein Freund und Helfer, jetzt auch mit extra Käse. Hoffentlich war sie noch warm.",
+              "en": "To serve and protect, now with extra cheese. Hope it was still warm."
+            },
+            "image": "/assets/roddit/286037_b.jpg",
+            "video": "",
+            "username": "hungry_in_hamburg",
+            "avatar": "",
+            "flair": {
+              "de": "Gute Nachrichten",
+              "en": "Wholesome"
+            },
+            "upvotes": 31200,
+            "comments": 821,
+            "age_hours": 15
+          }
+        },
+        {
+          "id": "bnew6w6i1",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Ein LKW-Fahrer wird geboren",
+              "en": "A truck driver is born"
+            },
+            "text": {
+              "de": "Erst die Beine, dann der Rest. Der Kühlergrill hat Wehen.",
+              "en": "Legs first, then the rest. The radiator grille is in labor."
+            },
+            "image": "/assets/roddit/287582_b.jpg",
+            "video": "",
+            "username": "autobahn_andi",
+            "avatar": "",
+            "flair": {
+              "de": "Humor",
+              "en": "Humor"
+            },
+            "upvotes": 12800,
+            "comments": 276,
+            "age_hours": 18
+          }
+        },
+        {
+          "id": "bnew7w6i1",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Ich habe einmal versucht, normal zu sein",
+              "en": "I tried to be normal once"
+            },
+            "text": {
+              "de": "Es war langweilig. Seitdem esse ich Pizza mit Ananas und schreibe CSS ohne Framework.",
+              "en": "It was boring. Since then I eat pineapple pizza and write CSS without a framework."
+            },
+            "image": "/assets/roddit/297794_b.jpg",
+            "video": "",
+            "username": "chaotic_neutral_jay",
+            "avatar": "",
+            "flair": {
+              "de": "Anime",
+              "en": "Anime"
+            },
+            "upvotes": 8800,
+            "comments": 198,
+            "age_hours": 22
+          }
+        },
+        {
+          "id": "bnew8w6i1",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Was wollen wir heute Abend machen, Brain?",
+              "en": "What are we going to do tonight, Brain?"
+            },
+            "text": {
+              "de": "Dasselbe wie jeden Abend, Pinky: Wir versuchen, Deutsch zu lernen. Der, die, das, wer, wie, was …",
+              "en": "Same thing we do every night, Pinky: try to learn German. Der, die, das – why are there three?!"
+            },
+            "image": "/assets/roddit/298726_b.jpg",
+            "video": "",
+            "username": "grammatik_gremlin",
+            "avatar": "",
+            "flair": {
+              "de": "Sprache",
+              "en": "Language"
+            },
+            "upvotes": 19400,
+            "comments": 512,
+            "age_hours": 26
+          }
+        },
+        {
+          "id": "bnew9w6i1",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Diese Spardose hat eine Katze drin",
+              "en": "This piggy bank has a cat inside"
+            },
+            "text": {
+              "de": "Echte Katze: völlig fassungslos. Ich auch, ehrlich gesagt.",
+              "en": "Real cat: absolutely baffled. Same, honestly."
+            },
+            "image": "/assets/roddit/298789_b.gif",
+            "video": "",
+            "username": "coin_operated_cat",
+            "avatar": "",
+            "flair": {
+              "de": "Tiere",
+              "en": "Animals"
+            },
+            "upvotes": 22100,
+            "comments": 389,
+            "age_hours": 30
+          }
+        },
+        {
+          "id": "bnewaw6i1",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Wenn jemand sagt „nur ein kleines Stück“",
+              "en": "When someone says \"just a small slice\""
+            },
+            "text": {
+              "de": "Mein Blick wandert schon zum restlichen Kuchen. Die Diät beginnt morgen. Wie jeden Tag.",
+              "en": "My eyes are already on the rest of the cake. The diet starts tomorrow. Like every day."
+            },
+            "image": "/assets/roddit/331733_b.jpg",
+            "video": "",
+            "username": "dessert_first_dan",
+            "avatar": "",
+            "flair": {
+              "de": "Essen",
+              "en": "Food"
+            },
+            "upvotes": 7300,
+            "comments": 142,
+            "age_hours": 34
+          }
+        },
+        {
+          "id": "bnewbw6i1",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Mein Kaffee hat Hunger",
+              "en": "My coffee is hungry"
+            },
+            "text": {
+              "de": "Der Zucker hatte keine Chance. Der Milchschaum guckt schon böse auf den zweiten Würfel.",
+              "en": "The sugar never stood a chance. The foam is already eyeing the second cube."
+            },
+            "image": "/assets/roddit/405987_b.gif",
+            "video": "",
+            "username": "espresso_patronum",
+            "avatar": "",
+            "flair": {
+              "de": "Essen",
+              "en": "Food"
+            },
+            "upvotes": 10900,
+            "comments": 201,
+            "age_hours": 38
+          }
+        },
+        {
+          "id": "bnewcw6i2",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Ich nach dem dritten Zimtschnecken-Nachschlag",
+              "en": "Me after my third helping of cinnamon rolls"
+            },
+            "text": {
+              "de": "Flauschig, glücklich und keinerlei Reue. Nur noch eine, versprochen.",
+              "en": "Fluffy, happy and zero regrets. Just one more, I promise."
+            },
+            "image": "/assets/roddit/4915209973083.jpg",
+            "video": "",
+            "username": "poro_snax_dealer",
+            "avatar": "",
+            "flair": {
+              "de": "Gaming",
+              "en": "Gaming"
+            },
+            "upvotes": 13600,
+            "comments": 254,
+            "age_hours": 42
+          }
+        },
+        {
+          "id": "bnewdw6i2",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Höchste Konzentration beim Tischtennis",
+              "en": "Peak focus at table tennis"
+            },
+            "text": {
+              "de": "Wenn du den Ball so fixierst wie ich meine Bildschirmzeit ignoriere.",
+              "en": "Staring at the ball the way I ignore my screen time report."
+            },
+            "image": "/assets/roddit/7f415c-603.jpg",
+            "video": "",
+            "username": "topspin_tobi",
+            "avatar": "",
+            "flair": {
+              "de": "Sport",
+              "en": "Sports"
+            },
+            "upvotes": 5400,
+            "comments": 66,
+            "age_hours": 47
+          }
+        },
+        {
+          "id": "bnewew6i2",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Die Katze hat entschieden, dass ich heute nicht weiterlese",
+              "en": "The cat has decided I'm done reading for today"
+            },
+            "text": {
+              "de": "Kapitel 7 ist jetzt ein Bett. Ich akzeptiere das.",
+              "en": "Chapter 7 is now a bed. I accept this."
+            },
+            "image": "/assets/roddit/9e9816-725.jpg",
+            "video": "",
+            "username": "bookworm_tabby",
+            "avatar": "",
+            "flair": {
+              "de": "Tiere",
+              "en": "Animals"
+            },
+            "upvotes": 17800,
+            "comments": 331,
+            "age_hours": 51
+          }
+        },
+        {
+          "id": "bnewfw6i2",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Habe ein Auto bestellt, kam als .RAR",
+              "en": "Ordered a car, it arrived as .RAR"
+            },
+            "text": {
+              "de": "Entpacken dauert leider länger als gedacht. Passwort steht nicht auf dem Lieferschein.",
+              "en": "Unzipping is taking longer than expected. The password isn't on the delivery note."
+            },
+            "image": "/assets/roddit/a3YDmN7_460s.jpg",
+            "video": "",
+            "username": "winrar_trial_day_9999",
+            "avatar": "",
+            "flair": {
+              "de": "Technik",
+              "en": "Tech"
+            },
+            "upvotes": 24300,
+            "comments": 689,
+            "age_hours": 55
+          }
+        },
+        {
+          "id": "bnewgw6i2",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Ich, wenn die Abgabe morgen ist",
+              "en": "Me when the deadline is tomorrow"
+            },
+            "text": {
+              "de": "Viel Bewegung, kein Fortschritt. Aber das Rad dreht sich wunderschön.",
+              "en": "Lots of motion, zero progress. But look how nicely the wheel spins."
+            },
+            "image": "/assets/roddit/a6wLrrq_460sa.gif",
+            "video": "",
+            "username": "hamster_on_deadline",
+            "avatar": "",
+            "flair": {
+              "de": "Tiere",
+              "en": "Animals"
+            },
+            "upvotes": 11200,
+            "comments": 187,
+            "age_hours": 60
+          }
+        },
+        {
+          "id": "bnewhw6i2",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Alle anderen: Salat ist langweilig. Ich:",
+              "en": "Everyone else: salad is boring. Me:"
+            },
+            "text": {
+              "de": "Kohl ist Leben. Kohl ist Liebe. Bitte nicht wegnehmen.",
+              "en": "Cabbage is life. Cabbage is love. Please don't take it away."
+            },
+            "image": "/assets/roddit/a75brpx_460sa.gif",
+            "video": "",
+            "username": "cabbage_enthusiast",
+            "avatar": "",
+            "flair": {
+              "de": "Anime",
+              "en": "Anime"
+            },
+            "upvotes": 6900,
+            "comments": 112,
+            "age_hours": 64
+          }
+        },
+        {
+          "id": "bnewiw6i2",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Der Kleine wollte nur kurz was trinken",
+              "en": "The little one just wanted a quick drink"
+            },
+            "text": {
+              "de": "Die große Katze erklärt gerade sehr deutlich, wem der Napf gehört.",
+              "en": "The big cat is explaining very clearly who owns this bowl."
+            },
+            "image": "/assets/roddit/a8WGdE6_460sa.gif",
+            "video": "",
+            "username": "water_bowl_bouncer",
+            "avatar": "",
+            "flair": {
+              "de": "Tiere",
+              "en": "Animals"
+            },
+            "upvotes": 14500,
+            "comments": 276,
+            "age_hours": 68
+          }
+        },
+        {
+          "id": "bnewjw6i2",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Ein Korb, zwei Katzen, null Einigung",
+              "en": "One basket, two cats, zero agreement"
+            },
+            "text": {
+              "de": "Wer zuerst drin war, ist egal – es gewinnt, wer am meisten Fell verteilt.",
+              "en": "Doesn't matter who was first – whoever sheds the most wins."
+            },
+            "image": "",
+            "video": "/assets/roddit/aKg93xj_460svwm_v1.webm",
+            "username": "if_it_fits_i_sits",
+            "avatar": "",
+            "flair": {
+              "de": "Tiere",
+              "en": "Animals"
+            },
+            "upvotes": 9800,
+            "comments": 143,
+            "age_hours": 72
+          }
+        },
+        {
+          "id": "bnewkw6i2",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Geschwisterliebe, Sonntagnachmittag-Edition",
+              "en": "Sibling love, Sunday afternoon edition"
+            },
+            "text": {
+              "de": "Zwei Minuten Kuscheln, danach wieder 23 Stunden Krieg. Gleichgewicht der Natur.",
+              "en": "Two minutes of cuddling, then 23 hours of war. The balance of nature."
+            },
+            "image": "",
+            "video": "/assets/roddit/aLBP3X5_460svwm.webm",
+            "username": "purrfect_pillow_fort",
+            "avatar": "",
+            "flair": {
+              "de": "Tiere",
+              "en": "Animals"
+            },
+            "upvotes": 21400,
+            "comments": 402,
+            "age_hours": 77
+          }
+        },
+        {
+          "id": "bnewlw6i2",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Ein wilder Hund erscheint!",
+              "en": "A wild dog appears!"
+            },
+            "text": {
+              "de": "Angreifen, Stehlen oder Item? Ich wähle Streicheln, aber das steht nicht im Menü.",
+              "en": "Attack, Steal or Item? I choose Pet, but it's not in the menu."
+            },
+            "image": "",
+            "video": "/assets/roddit/aLQzrqv_460svwm_v1.webm",
+            "username": "random_encounter_rob",
+            "avatar": "",
+            "flair": {
+              "de": "Gaming",
+              "en": "Gaming"
+            },
+            "upvotes": 16700,
+            "comments": 298,
+            "age_hours": 82
+          }
+        },
+        {
+          "id": "bnewmw6i2",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Wenn dir ein Truck auf der Autobahn zu nah kommt",
+              "en": "When a truck gets too close on the highway"
+            },
+            "text": {
+              "de": "Der kleine Wagen hat alles gesehen. Er wird nie wieder links fahren.",
+              "en": "The little car has seen things. It will never use the left lane again."
+            },
+            "image": "/assets/roddit/aMKLbg1_460swp.webp",
+            "video": "",
+            "username": "mini_car_maxi_fear",
+            "avatar": "",
+            "flair": {
+              "de": "Humor",
+              "en": "Humor"
+            },
+            "upvotes": 8600,
+            "comments": 131,
+            "age_hours": 86
+          }
+        },
+        {
+          "id": "bnewnw6i2",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Plan: eleganter Abgang von der Schaukel",
+              "en": "Plan: elegant dismount from the swing"
+            },
+            "text": {
+              "de": "Realität: Die Schwerkraft hatte andere Pläne. Note der Jury: 2/10, aber volle Punkte für Mut.",
+              "en": "Reality: gravity had other plans. Judges' score: 2/10, but full marks for courage."
+            },
+            "image": "/assets/roddit/aNon2qA_460sa.gif",
+            "video": "",
+            "username": "gravity_tester_3000",
+            "avatar": "",
+            "flair": {
+              "de": "Fail",
+              "en": "Fail"
+            },
+            "upvotes": 13300,
+            "comments": 245,
+            "age_hours": 90
+          }
+        },
+        {
+          "id": "bnewow6i2",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Jeder hat vor irgendetwas Angst",
+              "en": "Everybody's got a fear of something"
+            },
+            "text": {
+              "de": "PC-Spieler, wenn jemand die Worte „Aim Assist“ ausspricht.",
+              "en": "PC players when someone says the words \"aim assist\"."
+            },
+            "image": "/assets/roddit/aOQLnvv_460swp.webp",
+            "video": "",
+            "username": "controller_or_kbm",
+            "avatar": "",
+            "flair": {
+              "de": "Gaming",
+              "en": "Gaming"
+            },
+            "upvotes": 18900,
+            "comments": 977,
+            "age_hours": 95
+          }
+        },
+        {
+          "id": "bnewpw6i3",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Konzerte damals vs. Konzerte heute",
+              "en": "Concerts back then vs. concerts now"
+            },
+            "text": {
+              "de": "Früher: Mikro, Stimme, fertig. Heute: Autotune, Pyro und ein Tänzer, der das Mikro hält.",
+              "en": "Back then: mic, voice, done. Now: autotune, pyro and a dancer holding the mic."
+            },
+            "image": "",
+            "video": "/assets/roddit/aP3XVEn_460sv.mp4",
+            "username": "retro_ears_only",
+            "avatar": "",
+            "flair": {
+              "de": "Musik",
+              "en": "Music"
+            },
+            "upvotes": 20100,
+            "comments": 643,
+            "age_hours": 100
+          }
+        },
+        {
+          "id": "bnewqw6i3",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Die wichtigsten Fragen stellt man früh",
+              "en": "Ask the important questions early"
+            },
+            "text": {
+              "de": "„Oma, krieg ich deine Perlen, wenn ich groß bin?“ – Erbschaftsplanung mit fünf.",
+              "en": "\"Grandmummy, will you give me your pearls when I'm grown?\" – estate planning at age five."
+            },
+            "image": "/assets/roddit/aPv4XvG_460sa.gif",
+            "video": "",
+            "username": "pearl_clutcher_daffy",
+            "avatar": "",
+            "flair": {
+              "de": "Humor",
+              "en": "Humor"
+            },
+            "upvotes": 7700,
+            "comments": 104,
+            "age_hours": 106
+          }
+        },
+        {
+          "id": "bnewrw6i3",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Meine Katze, wenn ich nach drei Stunden „miau“ sage",
+              "en": "My cat when I say \"meow\" after three hours of silence"
+            },
+            "text": {
+              "de": "Sie hat den Ton erkannt, aber nicht die Quelle. Vertrauen schwer beschädigt.",
+              "en": "She recognized the sound but not the source. Trust severely damaged."
+            },
+            "image": "/assets/roddit/aPvjy0q_460sa.gif",
+            "video": "",
+            "username": "jumpscare_jenny",
+            "avatar": "",
+            "flair": {
+              "de": "Tiere",
+              "en": "Animals"
+            },
+            "upvotes": 12400,
+            "comments": 189,
+            "age_hours": 112
+          }
+        },
+        {
+          "id": "bnewsw6i3",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Work smart, not hard",
+              "en": "Work smart, not hard"
+            },
+            "text": {
+              "de": "Warum Mäuse jagen, wenn man direkt die ganze Falle mitbringen kann?",
+              "en": "Why hunt mice when you can just bring the whole trap?"
+            },
+            "image": "/assets/roddit/aRE0Nz2_460swp.webp",
+            "video": "",
+            "username": "productivity_purr",
+            "avatar": "",
+            "flair": {
+              "de": "Tiere",
+              "en": "Animals"
+            },
+            "upvotes": 23700,
+            "comments": 455,
+            "age_hours": 118
+          }
+        },
+        {
+          "id": "bnewtw6i3",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Tetris im echten Leben ist härter als gedacht",
+              "en": "Real-life Tetris is harder than expected"
+            },
+            "text": {
+              "de": "Zwanzig L-Steine hintereinander und nie ein gerader. Jeder kennt diesen Schmerz.",
+              "en": "Twenty L-pieces in a row and never a straight one. We all know this pain."
+            },
+            "image": "/assets/roddit/aWZOvwn_460sa.gif",
+            "video": "",
+            "username": "line_piece_when",
+            "avatar": "",
+            "flair": {
+              "de": "Gaming",
+              "en": "Gaming"
+            },
+            "upvotes": 15900,
+            "comments": 361,
+            "age_hours": 124
+          }
+        },
+        {
+          "id": "bnewuw6i3",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Er ahnt nicht, was hinter ihm passiert",
+              "en": "He has no idea what's behind him"
+            },
+            "text": {
+              "de": "Warte auf das Ende. Der Hinterhalt war drei Tage geplant.",
+              "en": "Wait for the end. The ambush was three days in the making."
+            },
+            "image": "",
+            "video": "/assets/roddit/aepOXwO_460svwm.webm",
+            "username": "ambush_specialist",
+            "avatar": "",
+            "flair": {
+              "de": "Tiere",
+              "en": "Animals"
+            },
+            "upvotes": 26800,
+            "comments": 512,
+            "age_hours": 130
+          }
+        },
+        {
+          "id": "bnewvw6i3",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Kein Pool? Kein Problem",
+              "en": "No pool? No problem"
+            },
+            "text": {
+              "de": "Biotonne, Wasser, Bier – Wellness auf Deutsch. Abholung ist erst Dienstag.",
+              "en": "Bin, water, beer – wellness, German style. Pickup isn't until Tuesday."
+            },
+            "image": "",
+            "video": "/assets/roddit/an4RR9z_460sv.mp4",
+            "username": "summer_in_the_city",
+            "avatar": "",
+            "flair": {
+              "de": "Humor",
+              "en": "Humor"
+            },
+            "upvotes": 30500,
+            "comments": 742,
+            "age_hours": 136
+          }
+        },
+        {
+          "id": "bnewww6i3",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Das Schaf wollte nur kurz Hallo sagen",
+              "en": "The sheep just wanted to say hi"
+            },
+            "text": {
+              "de": "Wand halb gestrichen, Maler halb gebadet. Das Schaf bereut nichts.",
+              "en": "Wall half painted, painter half bathed. The sheep regrets nothing."
+            },
+            "image": "/assets/roddit/animals-eccbc87e4b5ce2fe28308fd9f2a7baf3-2091.gif",
+            "video": "",
+            "username": "baa_baa_bad_sheep",
+            "avatar": "",
+            "flair": {
+              "de": "Tiere",
+              "en": "Animals"
+            },
+            "upvotes": 19200,
+            "comments": 388,
+            "age_hours": 142
+          }
+        },
+        {
+          "id": "bnewxw6i3",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Das Kätzchen hat sich selbst erschreckt",
+              "en": "The kitten scared itself"
+            },
+            "text": {
+              "de": "Feind entdeckt: der eigene Schwanz. Kampf verloren, Würde ebenfalls.",
+              "en": "Enemy spotted: its own tail. Battle lost, dignity too."
+            },
+            "image": "/assets/roddit/arpyvMB_460sa.gif",
+            "video": "",
+            "username": "tiny_tuxedo_terror",
+            "avatar": "",
+            "flair": {
+              "de": "Tiere",
+              "en": "Animals"
+            },
+            "upvotes": 17100,
+            "comments": 276,
+            "age_hours": 148
+          }
+        },
+        {
+          "id": "bnewyw6i3",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Ich, wenn mir jemand Geld anbietet",
+              "en": "Me when someone offers me money"
+            },
+            "text": {
+              "de": "„Ich hab doch gesagt, ich will das nicht!“ – nimmt es trotzdem sofort.",
+              "en": "\"I told you I don't want it!\" – takes it immediately anyway."
+            },
+            "image": "",
+            "video": "/assets/roddit/avLmXn5_460svwm.webm",
+            "username": "polite_refusal_pro",
+            "avatar": "",
+            "flair": {
+              "de": "Anime",
+              "en": "Anime"
+            },
+            "upvotes": 11800,
+            "comments": 167,
+            "age_hours": 154
+          }
+        },
+        {
+          "id": "bnewzw6i3",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Der Impostor hat heute seine Kawaii-Phase",
+              "en": "The impostor is in his kawaii phase today"
+            },
+            "text": {
+              "de": "Riesige Anime-Augen im Visier. Niemand verdächtigt ihn. Genau das ist der Plan.",
+              "en": "Huge anime eyes in the visor. Nobody suspects him. That's exactly the plan."
+            },
+            "image": "/assets/roddit/awZbZAB_460swp.webp",
+            "video": "",
+            "username": "sus_but_cute",
+            "avatar": "",
+            "flair": {
+              "de": "Gaming",
+              "en": "Gaming"
+            },
+            "upvotes": 9400,
+            "comments": 233,
+            "age_hours": 160
+          }
+        },
+        {
+          "id": "bnew10w6i3",
+          "type": "post",
+          "settings": {
+            "title": {
+              "de": "Alter, dieses Ding shreddet!",
+              "en": "Dude, this thing shreds!"
+            },
+            "text": {
+              "de": "Eine Käsereibe in Gitarrenform. Endlich kann ich Parmesan UND Solos raspeln.",
+              "en": "A cheese grater shaped like a guitar. Finally I can shred parmesan AND solos."
+            },
+            "image": "/assets/roddit/awzvg2R_460swp.webp",
+            "video": "",
+            "username": "cheddar_hendrix",
+            "avatar": "",
+            "flair": {
+              "de": "Musik",
+              "en": "Music"
+            },
+            "upvotes": 27300,
+            "comments": 588,
+            "age_hours": 166
           }
         }
       ]

@@ -25,6 +25,12 @@ import { asset, cx } from '../lib/helpers.js';
 import { t } from '../lib/i18n.js';
 import './VideoPlayer.scss';
 
+/** Dateityp aus der Endung (WebM-Dateien dürfen nicht als MP4 angekündigt werden) */
+const videoType = (src = '') => {
+  const ext = src.split('?')[0].split('.').pop().toLowerCase();
+  return { webm: 'video/webm', ogv: 'video/ogg', mov: 'video/quicktime' }[ext] || 'video/mp4';
+};
+
 export default function VideoPlayer({ src, preview, poster, className }) {
   const containerRef = useRef(null);
 
@@ -145,7 +151,7 @@ export default function VideoPlayer({ src, preview, poster, className }) {
       </div>
       {/* Im Original per createVideoElement() erzeugt – hier direkt im HTML */}
       <video className="Video__Video" preload="metadata" poster={asset(poster) || undefined} playsInline>
-        <source src={asset(src)} type="video/mp4" />
+        <source src={asset(src)} type={videoType(src)} />
       </video>
     </div>
   );
