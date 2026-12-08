@@ -111,6 +111,27 @@ $c64-text: #9d93ff;
     }
   }
 
+  // Vollbild als Textknopf: [FULL]
+  .roddit-app__fullscreen {
+    width: auto;
+    height: auto;
+    border: 0;
+    background: none;
+    color: inherit;
+
+    svg {
+      display: none;
+    }
+
+    &::before {
+      content: '[FULL]';
+    }
+
+    &[aria-pressed='true']::before {
+      content: '[EXIT]';
+    }
+  }
+
   .roddit-app__search-clear {
     width: auto;
     height: auto;

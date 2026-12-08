@@ -10,7 +10,8 @@ export const SRC = path.join(ROOT, 'src');
 export const THEME_DIR = path.join(SRC, 'theme');
 export const THEME_STYLES = path.join(THEME_DIR, 'styles');
 export const ASSETS_DIR = path.join(ROOT, 'assets'); // Bilder, Schriften, Videos (nur EINMAL vorhanden)
-export const DIST_DIR = path.join(ROOT, 'dist'); // fertige Seite (wird generiert)
+// Fertige Seite (wird generiert). "docs", weil GitHub Pages ohne Actions nur / oder /docs ausliefert.
+export const OUT_DIR = path.join(ROOT, 'docs'); 
 
 export function sharedConfig() {
   return {

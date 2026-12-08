@@ -6,7 +6,7 @@ import { renderToString } from 'react-dom/server';
 import Site from '../theme/lib/Site.jsx';
 
 export { localize, languageConfig, setLanguageState } from '../theme/lib/i18n.js';
-export { pageUrl, asset } from '../theme/lib/helpers.js';
+export { pageUrl, asset, setRoot } from '../theme/lib/helpers.js';
 
 export function render(props) {
   return renderToString(<Site {...props} />);

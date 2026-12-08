@@ -4,7 +4,7 @@ import { languageConfig, localize } from '../theme/lib/i18n.js';
 /**
  * { state, dispatch, save, dirty, toast, build, runBuild, quit } – in jeder CMS-Komponente per useEditor()
  *   build    = { status: 'idle'|'running'|'ok'|'error', log, finishedAt }
- *   runBuild = Seite nach dist/ bauen (save() macht das automatisch)
+ *   runBuild = Seite nach docs/ bauen (save() macht das automatisch)
  *   quit     = CMS beenden ({ saveFirst: true } speichert & baut vorher)
  */
 export const EditorContext = createContext(null);

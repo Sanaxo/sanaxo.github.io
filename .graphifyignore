@@ -1,6 +1,6 @@
 legacy/
 node_modules/
-dist/
+docs/
 assets/
 .cache/
 graphify-out/

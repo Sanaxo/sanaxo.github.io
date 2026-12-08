@@ -9,12 +9,18 @@ import Icon from './Icons.jsx';
 
 const LABEL_KEYS = ['heading', 'title', 'label', 'logo_text', 'name'];
 
-/** Kurzer Name für Sections/Blocks in der Liste (aus Überschrift, Titel, …). L = Übersetzer aus useLang() */
-export function itemLabel(item, fallback, L = (v) => v) {
+/**
+ * Kurzer Name für Sections/Blocks in der Liste (aus Überschrift, Titel, …).
+ * L = Übersetzer aus useLang(), pages = alle Seiten (für Blocks, die auf eine Seite zeigen).
+ */
+export function itemLabel(item, fallback, L = (v) => v, pages = {}) {
   for (const key of LABEL_KEYS) {
     const v = L(item?.settings?.[key]);
     if (typeof v === 'string' && v.trim()) return v.replace(/<[^>]+>/g, '').slice(0, 40);
   }
+  // z.B. Menüpunkt „Seite“ ohne eigene Beschriftung → Name der verlinkten Seite
+  const linked = pages[item?.settings?.page];
+  if (linked) return L(linked.navLabel) || L(linked.title) || item.settings.page;
   return fallback;
 }
 
@@ -86,7 +92,7 @@ function BlockList({ group, section, schema }) {
               <Icon name="drag" size={14} />
             </span>
             <Icon name="block" size={14} className="tree__icon" />
-            <span className="tree__name">{itemLabel(block, blockSchema?.name || block.type, L)}</span>
+            <span className="tree__name">{itemLabel(block, blockSchema?.name || block.type, L, state.content.pages)}</span>
             <button
               className="tree__action"
               title={block.disabled ? 'Einblenden' : 'Ausblenden'}

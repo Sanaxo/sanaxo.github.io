@@ -173,6 +173,23 @@ $w98-desktop: #008080;
     font-size: 11px;
   }
 
+  .roddit-app__fullscreen {
+    width: 24px;
+    height: 22px;
+    padding: 0;
+    font-size: 12px;
+  }
+
+  // Im Vollbild-Layout füllt das Fenster den Desktop etwas großzügiger
+  .roddit--fullscreen &,
+  &.is-fullscreen {
+    padding: 10px 10px 0;
+
+    .roddit-app__taskbar {
+      margin: 10px -10px 0;
+    }
+  }
+
   .roddit-app__results {
     border: 0;
     background: #ffffe1;

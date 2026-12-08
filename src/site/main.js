@@ -13,7 +13,7 @@
  *   2. Hier importieren und unten in der Liste aufrufen.
  *
  * Beim Build (npm run build) wird alles zu EINER kleinen, minifizierten
- * Datei in dist/build/ zusammengefasst – zum Bearbeiten bleibt alles getrennt.
+ * Datei in docs/build/ zusammengefasst – zum Bearbeiten bleibt alles getrennt.
  *
  * `data` enthält alles über die aktuelle Seite:
  *   { settings, page, pages, lang }   (siehe ./lib/page-data.js)
@@ -24,10 +24,12 @@ import hydrate from './hydrate.jsx';
 import jsEnabled from './features/js-enabled.js';
 import languageDetection from './features/language-detection.js';
 import languagePreference from './features/language-preference.js';
+import localFileLinks from './features/local-file-links.js';
 
 const data = readPageData();
 
 jsEnabled();
+localFileLinks(); // Seite direkt von der Festplatte geöffnet? → Links reparieren
 
 // Leitet ggf. auf die passende Sprache um → dann muss der Rest nicht mehr laufen
 const redirecting = languageDetection(data);

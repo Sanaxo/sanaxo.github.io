@@ -9,7 +9,7 @@ Die Benutzerin/der Benutzer kann gut HTML, CSS/SCSS und JavaScript, aber wenig R
 
 Für Architekturfragen zuerst `graphify-out/GRAPH_REPORT.md` und `graphify-out/graph.json` lesen.
 Nach größeren Änderungen aktualisieren (`/graphify . --update`). `.graphifyignore` schließt
-`legacy/`, `node_modules/`, `dist/`, `assets/`, `.cache/` aus.
+`legacy/`, `node_modules/`, `docs/`, `assets/`, `.cache/` aus.
 
 ## Befehle
 
@@ -17,14 +17,14 @@ Nach größeren Änderungen aktualisieren (`/graphify . --update`). `.graphifyig
 | --- | --- |
 | `npm install` | Abhängigkeiten (react 18, vite 5, sass 1.77, @vitejs/plugin-react) |
 | `npm run dev` | CMS auf http://localhost:5173 (`/` wird auf `src/cms/index.html` umgeschrieben) |
-| `npm run build` | `scripts/build-site.js` → statische Seite in `dist/` |
-| `npm run preview` | `dist/` lokal ausliefern (Port 4173, `-- --no-open` ohne Browser) |
+| `npm run build` | `scripts/build-site.js` → statische Seite in `docs/` (wird committet, Pages liefert `/docs` aus) |
+| `npm run preview` | `docs/` lokal ausliefern (Port 4173, `-- --no-open` ohne Browser) |
 | `npm run new:section -- <kebab-name> "<Name>"` | Section-Gerüst in `src/theme/sections/` |
 | `npm run new:snippet -- <PascalName>` | Snippet-Gerüst in `src/theme/snippets/` |
 
 Keine Tests/Linter. **Verifikation = `npm run build` ohne Fehler und ohne Sass-Warnungen**,
 CMS-Vorschau ohne Fehlerkästen, gebaute Seite (`npm run preview`) ohne Konsolen-/Hydration-Fehler
-in **beiden Sprachen** (`/` und `/en/`). Node ≥ 18 (getestet mit 18.16, CI nutzt 20).
+in **beiden Sprachen** (`/` und `/en/`). Node ≥ 18 (getestet mit 18.16).
 
 ## Ordner
 
@@ -37,8 +37,8 @@ assets/       Medien (einzige Quelle). Dev: Vite liefert sie direkt unter /asset
 content/      settings.json + pages/<handle>.json (vom CMS geschrieben)
 scripts/      Node-Tooling: vite-shared.js, build-site.js, preview-site.js, cms-api.js,
               content-store.js, new-section.js, new-snippet.js
-dist/         Build-Ausgabe (gitignored): *.html, en/…, build/ (JS/CSS), assets/ (Kopie)
-.github/workflows/deploy.yml   CI: npm ci → npm run build → Pages-Deploy von dist/
+docs/         Build-Ausgabe (WIRD COMMITTET – GitHub Pages „Deploy from branch“ main:/docs):
+              *.html, en/…, build/ (JS/CSS), assets/ (Kopie), .nojekyll. Kein CI – gebaut wird lokal im CMS.
 legacy/       alte Stände, nur Referenz, gitignored – nichts daraus importieren
 ```
 
@@ -51,9 +51,9 @@ content/*.json ──(GET/PUT /__cms/content)──► CMS (src/cms)  ──post
                                                 ▼                                      ▼
                                    scripts/cms-api.js (Vite-Plugin)        src/theme/lib/Site.jsx ◄── EIN Renderer
                                                                                        ▲
-scripts/build-site.js: Vite-Client-Build (root src/site, assetsDir "build") → dist/
+scripts/build-site.js: Vite-Client-Build (root src/site, base './', IIFE, assetsDir "build") → docs/
                        + SSR-Build → .cache/ssr/entry-server.mjs → renderToString je Seite × Sprache
-                       + cpSync(assets → dist/assets)
+                       + cpSync(assets → docs/assets)
 ```
 
 * **Ein Renderer:** `src/theme/lib/Site.jsx` (Header-Gruppe, Seiten-Sections, Footer-Gruppe).
@@ -72,8 +72,25 @@ scripts/build-site.js: Vite-Client-Build (root src/site, assetsDir "build") → 
 * **Lokale API** (nur Dev): `GET/PUT /__cms/content`, `GET/POST/DELETE /__cms/media?path=`,
   `POST /__cms/build`. `PUT /__cms/content` schreibt alles und löscht fehlende Seiten-JSONs.
   `safeMediaPath` hält Uploads in `assets/`.
-* Dev-Watcher ignoriert `content/ legacy/ dist/ .cache/ graphify-out/ assets/`;
+* Dev-Watcher ignoriert `content/ legacy/ docs/ .cache/ graphify-out/ assets/`;
   `optimizeDeps.entries` = die zwei CMS-HTML-Dateien.
+
+## Relative Pfade & statische Ausgabe (docs/)
+
+* Die gebaute Seite muss per **GitHub Pages, beliebigem Webserver, Unterordner UND `file://`**
+  (Doppelklick) funktionieren. Deshalb:
+  * **Alle URLs relativ:** `helpers.js` hält einen Modulzustand `root` (`setRoot/getRoot`).
+    `asset()` und `pageUrl()` bauen `root + pfad`. `root` ist pro Seite `./`, `../`, `../../`
+    (Build: `rootFor(file)`), im CMS/Dev `/`, in `404.html` der absolute Basis-Pfad.
+    `root` steckt in den Seitendaten (`pageProps(…, root)`), `Site.jsx` und `readPageData()` setzen ihn.
+    **Nie** absolute Pfade (`/assets/…`) direkt ins HTML schreiben – immer `asset()`/`<Image>`.
+  * **Klassisches Script:** Client-Build als IIFE (`format: 'iife'`, `inlineDynamicImports`,
+    `modulePreload.polyfill: false`, `cssCodeSplit: false` → eigene CSS-Datei). `prepareTemplate()`
+    ersetzt `<script type="module" crossorigin>` durch `<script defer>` und `./build/` durch `<!--root-->build/`.
+    Keine dynamischen `import()` einbauen (IIFE kann nicht splitten).
+  * **Ordner-Links bei file://:** Feature `local-file-links.js` + `navigableUrl()` in `page-data.js`
+    hängen `index.html` an. Online bleiben URLs ohne `index.html`.
+* Prüfen: Headless-Chrome `--dump-dom file:///…/docs/index.html` → `<html class="js">` = React lief.
 
 ## Mehrsprachigkeit (src/theme/lib/i18n.js)
 
@@ -88,8 +105,8 @@ scripts/build-site.js: Vite-Client-Build (root src/site, assetsDir "build") → 
 * **Globaler Sprachzustand:** `setLanguageState()` wird zu Beginn jedes `Site`-Renders gesetzt
   (und in `readPageData()` vor Hydration/Features). `t()`, `pageUrl()`, `resolveLink()` lesen ihn.
   Deshalb funktionieren Links/Keys in Sections ohne Props.
-* **URLs:** Standardsprache unter Basis-Pfad, andere unter `/<lang>/`. `pageUrl(handle, lang?)`.
-  404 nur einmal (`dist/404.html`, Standardsprache).
+* **URLs:** Standardsprache im Hauptordner, andere unter `<lang>/`. `pageUrl(handle, lang?)`.
+  404 nur einmal (`docs/404.html`, Standardsprache).
 * CMS: `ui.lang` (TopBar `LanguageSwitch`), `useLang()` in `src/cms/context.js` →
   `{ lang, languages, defaultLang, L }`. `Fields` im Inspector nutzt `getLocalizedRaw/setLocalized`
   (bleibt ein String, solange nur die Standardsprache bearbeitet wird). Titel im CMS immer mit `L()` anzeigen
@@ -145,6 +162,13 @@ export default function Name({ settings, blocks, section }) { … }
 * Keine neuen Abhängigkeiten ohne guten Grund (kein Router, kein State-Manager, kein UI-Kit,
   kein TypeScript, keine i18n-Library).
 
+## Header-Navigation
+
+* Menüpunkte sind Blocks der Section `header`: `page` (`settings.page` = Handle, `label` optional,
+  sonst `navLabel`/`title` der Seite) und `link` (`label`, `link`, `icon`). Reihenfolge = Block-Reihenfolge.
+* `show_pages` (Standard aus) hängt zusätzlich alle Seiten mit `showInNav` an, die noch nicht als
+  `page`-Block im Menü stehen. `itemLabel(…, pages)` im CMS zeigt bei `page`-Blocks den Seitennamen.
+
 ## Roddit (src/theme/sections/roddit*)
 
 * Fiktives Forum zum Vorstellen von Web-Designs, Seite `content/pages/roddit.json`, Posts = Blocks
@@ -164,6 +188,9 @@ export default function Name({ settings, blocks, section }) { … }
   (nutzt `createElement`, weil `helpers.js` kein JSX enthalten darf).
 * Skin-Wechsel: `changeSkin()` setzt Klasse `is-skin-changing` (per rAF neu), Keyframe `roddit-skin-in`
   300 ms ease-in in `roddit.scss`; `onAnimationEnd` entfernt die Klasse.
+* Layout: Setting `layout` = `fullscreen` (Standard; Section ohne `.container`, App `height: calc(100dvh - var(--roddit-top-offset, 92px))`,
+  volle Breite, Banner-Inhalt per `padding-inline: max(…)` auf 1240 px zentriert) oder `framed` (alt, `height`-Setting).
+  Echtes Vollbild: `appRef.requestFullscreen()`, Zustand über `fullscreenchange` → Klasse `is-fullscreen`.
 * Endlos-Scroll: IntersectionObserver mit `root` = `.roddit-app__screen` (eigener Scroll-Container).
   Im Editor werden immer alle Posts gerendert (Klick-Auswahl jedes Blocks).
 * Keine echten Marken/Logos nachbauen (eigenes „r“-Logo, keine Betriebssystem-/Konsolen-Logos).
@@ -189,7 +216,10 @@ export default function Name({ settings, blocks, section }) { … }
 * **Speichern = Build:** `save()` in `App.jsx` ruft nach `PUT /__cms/content` automatisch `runBuild()`
   (`POST /__cms/build`). Läuft schon ein Build, wird genau einer nachgeholt (`buildAgain`-Ref).
   Status `build = { status: idle|running|ok|error, log, finishedAt }` zeigt `BuildButton` in der TopBar,
-  Details im `BuildModal`. `dist/` ist vom Dev-Watcher ausgeschlossen → kein Reload durch den Build.
+  Details im `BuildModal`. `docs/` ist vom Dev-Watcher ausgeschlossen → kein Reload durch den Build.
+* Vorschau (`Preview.jsx`): iframe immer in echter Gerätebreite (`WIDTHS` 1440/820/390), per
+  `transform: scale()` in die Spalte eingepasst (ResizeObserver auf `.preview__area`). Nie wieder auf
+  Spaltenbreite rendern – sonst greifen andere Breakpoints als im Browser.
 * Styles `src/cms/styles/cms.scss` (dunkles UI, Akzent `#7784be`), Vorschau-Overlays `src/cms/preview/preview.scss`.
 
 ## Dos & Don'ts
@@ -198,7 +228,7 @@ export default function Name({ settings, blocks, section }) { … }
 * ✅ Neue UI-Texte → Keys in **allen** `src/theme/locales/*.json`.
 * ✅ Nach Änderungen `npm run build` und beide Sprachen prüfen; README (Deutsch, für Menschen) und
   diese Datei aktuell halten.
-* ❌ `dist/` nicht von Hand bearbeiten, nicht committen (CI baut).
+* ❌ `docs/` nicht von Hand bearbeiten (wird bei jedem Build gelöscht und neu erzeugt).
 * ❌ Medien nicht doppelt ablegen – nur `assets/`.
 * ❌ Keine Server-Funktionen in der fertigen Seite (GitHub Pages ist statisch).
 * ❌ Section-Typen nicht umbenennen, ohne `content/**/*.json` anzupassen.

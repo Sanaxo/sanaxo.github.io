@@ -24,6 +24,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from '../snippets/Image.jsx';
 import RichText from '../snippets/RichText.jsx';
 import Lightbox from '../snippets/Lightbox.jsx';
+import Icon from '../snippets/Icon.jsx';
 import Post from './roddit/Post.jsx';
 import { SKINS } from './roddit/skins.js';
 import {
@@ -56,7 +57,27 @@ export const schema = {
     { type: 'header', content: 'Design' },
     { type: 'select', id: 'skin', label: 'Skin', default: 'standard', options: SKINS },
     { type: 'checkbox', id: 'allow_skin_switch', label: 'Besucher dürfen den Skin wechseln', default: true },
-    { type: 'range', id: 'height', label: 'Höhe des App-Fensters', min: 420, max: 1100, step: 20, unit: 'px', default: 780 },
+    {
+      type: 'select',
+      id: 'layout',
+      label: 'Layout',
+      default: 'fullscreen',
+      options: [
+        { value: 'fullscreen', label: 'Vollbild (ganze Fensterbreite & -höhe)' },
+        { value: 'framed', label: 'Im Rahmen (wie andere Sections)' },
+      ],
+    },
+    {
+      type: 'range',
+      id: 'height',
+      label: 'Höhe des App-Fensters',
+      min: 420,
+      max: 1100,
+      step: 20,
+      unit: 'px',
+      default: 780,
+      info: 'Nur beim Layout „Im Rahmen“.',
+    },
     { type: 'header', content: 'Community' },
     { type: 'text', id: 'community', label: 'Name (ohne r/)', default: 'roddit', translatable: false },
     { type: 'text', id: 'community_title', label: 'Titel', default: 'Roddit' },
@@ -128,6 +149,20 @@ export default function Roddit({ settings, blocks, section }) {
   const [visible, setVisible] = useState(batch);
   const [lightbox, setLightbox] = useState(-1);
   const [toast, setToast] = useState('');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const appRef = useRef(null);
+
+  // Echtes Vollbild (wie F11, nur für die App) – Zustand kommt vom Browser
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(document.fullscreenElement === appRef.current);
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else appRef.current?.requestFullscreen?.();
+  };
 
   const [votes, setVotes] = useStoredState(`roddit.votes.${section.id}`, {});
   const [saved, setSaved] = useStoredState(`roddit.saved.${section.id}`, {});
@@ -215,8 +250,12 @@ export default function Roddit({ settings, blocks, section }) {
   const community = settings.community || 'roddit';
   const skinLabel = SKINS.find((s) => s.value === skin)?.label || skin;
 
+  const fullscreenLayout = settings.layout !== 'framed';
+
   return (
-    <section className="roddit container">
+    <section className={cx('roddit', fullscreenLayout ? 'roddit--fullscreen' : 'container')}>
+      {/* Überschrift + Skin-Auswahl: im Vollbild-Layout als kompakte Leiste */}
+      <div className={cx('roddit__intro', fullscreenLayout && 'container')}>
       {(settings.heading || settings.text) && (
         <div className="section-heading">
           {settings.heading && <h2>{settings.heading}</h2>}
@@ -240,9 +279,11 @@ export default function Roddit({ settings, blocks, section }) {
           ))}
         </div>
       )}
+      </div>
 
       <div
-        className={cx('roddit-app', `roddit-app--${skin}`, skinAnim && 'is-skin-changing')}
+        ref={appRef}
+        className={cx('roddit-app', `roddit-app--${skin}`, skinAnim && 'is-skin-changing', isFullscreen && 'is-fullscreen')}
         style={{ '--app-height': `${settings.height}px` }}
         onAnimationEnd={(e) => e.target === e.currentTarget && setSkinAnim(false)}
       >
@@ -293,6 +334,16 @@ export default function Roddit({ settings, blocks, section }) {
             <span className="roddit-app__clock" aria-hidden="true">
               {clock}
             </span>
+            <button
+              type="button"
+              className="roddit-app__fullscreen"
+              onClick={toggleFullscreen}
+              aria-pressed={isFullscreen}
+              aria-label={isFullscreen ? t('roddit.exit_fullscreen') : t('roddit.fullscreen')}
+              title={isFullscreen ? t('roddit.exit_fullscreen') : t('roddit.fullscreen')}
+            >
+              <Icon name={isFullscreen ? 'close' : 'fullscreen'} />
+            </button>
           </header>
 
           <div className="roddit-app__banner">

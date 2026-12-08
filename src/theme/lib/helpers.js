@@ -5,8 +5,25 @@
  */
 import { getLanguage, getDefaultLanguage } from './i18n.js';
 
-/** Basis-Pfad der Seite (z.B. "/" oder "/mein-repo/"). Kommt aus content/settings.json → site.basePath */
-export const BASE = (import.meta.env && import.meta.env.BASE_URL) || '/';
+/**
+ * Weg von der aktuellen Seite zum Hauptordner der Website.
+ *
+ *   "/"       im CMS / Dev-Server
+ *   "./"      auf der Startseite (docs/index.html)
+ *   "../"     eine Ebene tiefer (docs/sketches/index.html, docs/en/index.html)
+ *   "../../"  zwei Ebenen tiefer (docs/en/sketches/index.html)
+ *
+ * Weil alle Links und Bilder RELATIV sind, funktioniert die gebaute Seite überall:
+ * auf GitHub Pages, in einem Unterordner und sogar per Doppelklick von der Festplatte.
+ * Gesetzt wird der Wert von Site.jsx (aus den Seitendaten des Builds).
+ */
+let root = '/';
+
+export function setRoot(value) {
+  root = value || '/';
+}
+
+export const getRoot = () => root;
 
 const isExternal = (value) => /^([a-z]+:)?\/\//i.test(value) || /^(data|mailto|tel|blob):/i.test(value);
 
@@ -17,7 +34,7 @@ const isExternal = (value) => /^([a-z]+:)?\/\//i.test(value) || /^(data|mailto|t
 export function asset(path) {
   if (!path) return '';
   if (isExternal(path)) return path;
-  return BASE.replace(/\/$/, '') + '/' + String(path).replace(/^\//, '');
+  return root + String(path).replace(/^\//, '');
 }
 
 /**
@@ -29,7 +46,7 @@ export function asset(path) {
 export function pageUrl(handle, lang = getLanguage()) {
   const prefix = lang && lang !== getDefaultLanguage() ? `${lang}/` : '';
   const page = !handle || handle === 'index' ? '' : `${handle}/`;
-  return `${BASE}${prefix}${page}`;
+  return `${root}${prefix}${page}`;
 }
 
 /**

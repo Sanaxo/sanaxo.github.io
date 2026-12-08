@@ -23,11 +23,43 @@
         "type": "header",
         "settings": {
           "logo_text": "Sanaxo",
-          "show_pages": true,
-          "sticky": true,
+          "show_pages": false,
+          "sticky": false,
           "align": "right"
         },
         "blocks": [
+          {
+            "id": "bnav59x41",
+            "type": "page",
+            "settings": {
+              "page": "roddit",
+              "label": ""
+            }
+          },
+          {
+            "id": "bnav49x41",
+            "type": "page",
+            "settings": {
+              "page": "javascript",
+              "label": ""
+            }
+          },
+          {
+            "id": "bnav39x41",
+            "type": "page",
+            "settings": {
+              "page": "blender",
+              "label": ""
+            }
+          },
+          {
+            "id": "bnav29x41",
+            "type": "page",
+            "settings": {
+              "page": "2d-images",
+              "label": ""
+            }
+          },
           {
             "id": "b0002",
             "type": "link",
@@ -45,12 +77,12 @@
         "id": "s0003",
         "type": "footer",
         "settings": {
-          "heading": "Droggelbecher",
+          "heading": "Sanaxo",
           "text": {
-            "de": "Danke fürs Vorbeischauen! Alle Arbeiten © Droggelbecher.",
+            "de": " ",
             "en": "Thanks for stopping by! All works © Droggelbecher."
           },
-          "copyright": "© {year} Droggelbecher"
+          "copyright": ""
         },
         "blocks": [
           {

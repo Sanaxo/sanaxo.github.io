@@ -33,8 +33,8 @@ Dann <http://localhost:5173> öffnen – das ist das CMS.
 | Befehl | Was passiert |
 | --- | --- |
 | `npm run dev` | Startet das CMS (Editor + Live-Vorschau) |
-| `npm run build` | Baut die fertige Seite nach `dist/` (macht das CMS bei jedem Speichern automatisch) |
-| `npm run preview` | Zeigt die gebaute Seite aus `dist/` lokal an |
+| `npm run build` | Baut die fertige Seite nach `docs/` (macht das CMS bei jedem Speichern automatisch) |
+| `npm run preview` | Zeigt die gebaute Seite aus `docs/` lokal an (oder `docs/index.html` doppelklicken) |
 | `npm run new:section -- name "Anzeigename"` | Legt eine neue Section an |
 | `npm run new:snippet -- Name` | Legt ein neues Snippet an |
 
@@ -47,19 +47,26 @@ Dann <http://localhost:5173> öffnen – das ist das CMS.
   diese Sprache. Leere Felder übernehmen automatisch den Text der Standardsprache.
 * **Section auswählen** – links in der Liste oder direkt in der Vorschau anklicken.
 * **Bearbeiten** – rechts erscheinen alle Felder der Section. Änderungen sieht man sofort.
+* **Gerät** (Desktop / Tablet / Handy, oben Mitte) – die Vorschau rendert in der echten Breite
+  (1440 / 820 / 390 px) und wird bei Bedarf verkleinert (Anzeige unten rechts, z.B. „1440 px · 65 %“).
+  So sieht die Vorschau genau aus wie im Browser.
 * **Blocks** – manche Sections haben Unter-Elemente (z.B. Bilder einer Galerie, Karten,
   Buttons). Sie stehen eingerückt unter der Section und lassen sich hinzufügen,
   ausblenden, duplizieren und per Drag & Drop sortieren.
 * **Sortieren** – Sections und Blocks am Griff (⋮⋮) ziehen.
 * **Ausblenden** – Auge-Symbol. Ausgeblendete Sections bleiben gespeichert, erscheinen aber nicht.
 * **Header & Footer** – gelten für alle Seiten.
+* **Menü im Header** – jeder Menüpunkt ist ein Block der Header-Section: **„Seite“** verlinkt eine
+  Seite der Website (Beschriftung optional, sonst der Navigations-Name der Seite), **„Link“** eine
+  beliebige Adresse mit optionalem Icon. Hinzufügen, umbenennen, per Drag & Drop sortieren,
+  ausblenden. Optional hängt „Zusätzlich alle Seiten automatisch anhängen“ noch fehlende Seiten an.
 * **Theme** (oben rechts) – Farben, Schriften, Abstände, Hintergrundbild, Titel der Seite,
   Basis-Pfad, **Sprachen** und automatische Spracherkennung.
 * **Seiten-Einstellungen** (Zahnrad neben dem Seiten-Menü) – Titel, Adresse, Navigation.
 * **Mediathek** – bei jedem Bild-Feld auf „Auswählen“. Dateien per Drag & Drop hochladen.
 * **Speichern** – `Strg+S` oder Button. Schreibt die Inhalte nach `content/` **und baut danach
-  automatisch die fertige Seite nach `dist/`**. Wird während eines Builds erneut gespeichert,
-  baut das CMS danach noch einmal – `dist/` ist also immer auf dem neuesten Stand.
+  automatisch die fertige Seite nach `docs/`**. Wird während eines Builds erneut gespeichert,
+  baut das CMS danach noch einmal – `docs/` ist also immer auf dem neuesten Stand.
 * **Rückgängig/Wiederholen** – `Strg+Z` / `Strg+Y`.
 * **Links in der Vorschau** folgen: `Strg` + Klick.
 * **Build-Knopf** – zeigt den Status (*Baue …*, *Seite gebaut*, *Build-Fehler*). Ein Klick öffnet
@@ -94,14 +101,19 @@ portfolio/
 │  ├─ settings.json              ← Website, Sprachen, Theme-Werte, Header & Footer
 │  └─ pages/*.json               ← eine Datei pro Seite (index.json = Startseite)
 ├─ scripts/                      ← Werkzeuge: Build, Vorschau, lokale API, Generatoren
-├─ dist/                         ← FERTIGE SEITE (generiert, nicht von Hand ändern)
-├─ .github/workflows/deploy.yml  ← baut & veröffentlicht automatisch auf GitHub Pages
+├─ docs/                         ← FERTIGE SEITE (generiert, nicht von Hand ändern)
 └─ legacy/                       ← alte Versionen (nur Referenz, nicht im Git)
 ```
 
-`dist/` entsteht bei jedem Build komplett neu: JS/CSS landen minifiziert in `dist/build/`,
-die Seiten als HTML (`dist/index.html`, `dist/en/…`), und `assets/` wird nach `dist/assets/`
-kopiert. Im Repository gibt es deine Medien damit nur einmal – `dist/` steht in `.gitignore`.
+`docs/` entsteht bei jedem Build komplett neu: JS/CSS landen minifiziert in `docs/build/`,
+die Seiten als HTML (`docs/index.html`, `docs/en/…`), und `assets/` wird nach `docs/assets/`
+kopiert. `docs/` wird mit committet, weil GitHub Pages die Seite direkt aus diesem Ordner ausliefert.
+
+Die fertige Seite ist **statisches HTML + React**: Jede Seite ist vorgerendert (funktioniert auch
+ohne JavaScript), danach übernimmt React die Interaktionen. Alle Pfade sind **relativ**
+(`./build/…`, `../assets/…`) und das Script ist ein normales `<script defer>` – deshalb läuft
+`docs/` auf GitHub Pages, auf jedem Webserver, in einem Unterordner **und per Doppelklick direkt
+von der Festplatte** (dann hängt das Feature `local-file-links.js` an Ordner-Links `index.html` an).
 
 ---
 
@@ -160,6 +172,7 @@ eigenen Datei in `src/site/features/` und werden in `src/site/main.js` importier
 | `js-enabled.js` | tauscht `no-js` → `js` auf `<html>` (für CSS) |
 | `language-detection.js` | leitet Erstbesucher auf ihre Sprache um (Browser-Sprache und/oder Standort) |
 | `language-preference.js` | merkt sich die Wahl im Sprachumschalter |
+| `local-file-links.js` | hängt `index.html` an Ordner-Links an, wenn die Seite von der Festplatte geöffnet wird |
 
 ```js
 // src/site/main.js (gekürzt)
@@ -208,6 +221,10 @@ Funktionen:
 * **Mitglieder / online:** werden für jeden Besucher beim ersten Besuch zufällig gewählt
   (Bereich im CMS einstellbar) und im Browser gespeichert – nach dem Neuladen bleiben sie gleich.
 * **Skin-Wechsel** mit kurzer Überblendung (300 ms, ease-in).
+* **Layout „Vollbild“** (Standard): Die App geht über die ganze Fensterbreite und füllt die Höhe
+  unter dem Header; Überschrift und Skin-Auswahl stehen als schmale Leiste darüber. Alternativ
+  „Im Rahmen“ (mit einstellbarer Höhe). Der Knopf ⛶ oben rechts in der App schaltet echtes
+  Vollbild ein (wie F11, nur für Roddit) – `Esc` beendet es.
 * Abstimmen (▲/▼), Merken, „Beitreten“ (nur im Browser gespeichert), Teilen (Link kopieren),
   Sortierung Hot/Neu/Top, zufällige Reihenfolge, Endlos-Scrollen (Posts werden in Paketen
   nachgeladen), Bilder in der Lightbox, Videos im eigenen Player.
@@ -542,7 +559,7 @@ kein HTML von Hand ändern. Noch der Knopf ins SCSS (innerhalb von `.zitate { �
    „Alle 4 Zitate zeigen“ erscheint.
 2. Oben auf **EN** umschalten, Zitate übersetzen; der Knopf heißt jetzt „Show all 4 quotes“.
 3. In der Vorschau auf Handy/Tablet umschalten.
-4. **Speichern** – das CMS baut die Seite automatisch nach `dist/`. Mit `npm run preview` kannst du
+4. **Speichern** – das CMS baut die Seite automatisch nach `docs/`. Mit `npm run preview` kannst du
    sie wie online ansehen.
 
 ### Regeln, die du kennen solltest
@@ -694,18 +711,23 @@ Globale Infos (alle Seiten, aktuelle Seite, Editor-Modus) bekommst du mit
 
 ## Veröffentlichen auf GitHub Pages
 
-Die Seite wird von **GitHub Actions** gebaut (`.github/workflows/deploy.yml`):
+GitHub Pages liefert die Seite direkt aus dem Ordner **`docs/`** aus:
 
-1. Einmalig auf GitHub: *Settings → Pages → Build and deployment → Source: „GitHub Actions“*.
-2. Im CMS speichern, dann committen & auf `main` pushen.
-3. GitHub baut die Seite (`npm ci && npm run build`) und veröffentlicht `dist/`. Fertig.
+1. Einmalig auf GitHub: *Settings → Pages → Build and deployment → Source: „Deploy from a branch“*,
+   Branch **`main`**, Ordner **`/docs`** → *Save*.
+2. Im CMS **Speichern** (baut automatisch nach `docs/`).
+3. `docs/` (und deine übrigen Änderungen) committen und auf `main` pushen. Nach 1–2 Minuten ist die
+   Seite online.
 
-Lokal prüfen: im CMS speichern (baut automatisch) oder `npm run build`, dann `npm run preview`.
+Vorher ansehen: `npm run preview` (wie online) oder `docs/index.html` doppelklicken.
 
-**Basis-Pfad:** Liegt die Seite unter `https://<name>.github.io/` (Repo `<name>.github.io`),
-bleibt der Basis-Pfad `/`. Liegt sie unter `https://<name>.github.io/portfolio/`, im CMS unter
-*Theme → Allgemein → Basis-Pfad* `/portfolio/` eintragen. Unter *Adresse der Website* die volle
-URL eintragen, damit die `hreflang`-Links vollständig sind.
+> Wird statt deiner Seite die README angezeigt, steht in den Pages-Einstellungen noch
+> „/ (root)“ statt „/docs“.
+
+**Basis-Pfad:** Wegen der relativen Pfade funktioniert die Seite in jedem Ordner. Der Basis-Pfad
+(*Theme → Allgemein*) wird nur noch für die `404.html` und die `hreflang`-Links gebraucht: `/` für
+`https://<name>.github.io/`, `/<repo>/` für ein Projekt-Repo. Unter *Adresse der Website* die
+volle URL eintragen, damit die `hreflang`-Links vollständig sind.
 
 Was der Build macht: Vite baut `src/site/main.js` samt Features, Sections und SCSS zu
 minifiziertem JS/CSS, danach wird jede Seite in jeder Sprache mit React zu HTML **vorgerendert**.
@@ -742,7 +764,8 @@ sie sind zu groß für das Repo. Eigene Videos können über die Mediathek hochg
 * **Section zeigt einen roten Fehlerkasten in der Vorschau** – die Fehlermeldung steht im Kasten;
   die restliche Seite läuft weiter.
 * **„Unbekannte Section“** – zu einem `type` in `content/` fehlt die Datei `src/theme/sections/<type>.jsx`.
-* **Bilder fehlen nach dem Veröffentlichen** – Basis-Pfad prüfen (siehe oben).
+* **Online erscheint die README statt der Seite** – Pages-Quelle auf `main` + `/docs` stellen (siehe oben).
+* **`docs/` ist veraltet** – im CMS speichern oder `npm run build`; danach `docs/` committen.
 * **Ein Key wie `gallery.zoom` steht im Text** – der Key fehlt in `src/theme/locales/<sprache>.json`.
 * **Seite springt beim Testen immer auf EN/DE** – gespeicherte Sprachwahl im Browser:
   `localStorage.removeItem('portfolio.language')` in der Browser-Konsole.

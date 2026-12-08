@@ -12,7 +12,7 @@ import { sections as registry } from './registry.js';
 import { defaultsFor } from './schema.js';
 import { SiteContext } from './site-context.js';
 import { setLanguageState, languageConfig, localize, localizeSettings } from './i18n.js';
-import { asset, cx } from './helpers.js';
+import { asset, cx, setRoot } from './helpers.js';
 import themeSchema from '../settings.schema.js';
 import useRevealSections from '../hooks/useRevealSections.js';
 import '../styles/base.scss';
@@ -126,9 +126,12 @@ function SectionGroup({ list = [], group, editor, lang, as: Tag = 'div' }) {
  * @param {object} props.page      Inhalt von content/pages/<handle>.json (+ handle)
  * @param {Array}  props.pages     Liste aller Seiten (für Navigation)
  * @param {string} props.lang      Sprache, in der gerendert wird (z.B. "de")
+ * @param {string} props.root      relativer Weg zum Hauptordner ("./", "../" …), siehe helpers.js
  * @param {boolean} props.editor   true in der CMS-Vorschau
  */
-export default function Site({ settings = {}, page = {}, pages = [], lang, editor = false }) {
+export default function Site({ settings = {}, page = {}, pages = [], lang, root = '/', editor = false }) {
+  // Pfade (Bilder, Links) relativ zu dieser Seite – VOR allen Sections setzen
+  setRoot(root);
   // Sprache für t(), localize(), pageUrl() & Co. festlegen – VOR allen Sections
   const { languages, defaultLang } = languageConfig(settings.site);
   setLanguageState({ lang, defaultLang, languages });

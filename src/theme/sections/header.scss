@@ -42,6 +42,11 @@
     }
   }
 
+  &__missing {
+    opacity: 0.5;
+    font-style: italic;
+  }
+
   &__icon {
     width: 1.1em;
     height: 1.1em;

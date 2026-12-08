@@ -4,6 +4,69 @@
 //  überschreiben, was sie anders haben wollen.
 // =============================================================================
 
+// ---------------------------------------------------------------- Layout „Vollbild“
+// Die App geht über die ganze Fensterbreite und füllt die Höhe unter dem
+// fixierten Header. Überschrift + Skin-Auswahl stehen als schmale Leiste darüber.
+.roddit--fullscreen {
+  .roddit__intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-bottom: 1rem;
+
+    .section-heading {
+      flex: 1 1 420px;
+      margin: 0;
+    }
+
+    .roddit__skins {
+      margin: 0;
+    }
+  }
+
+  .roddit-app {
+    // 100dvh = sichtbare Fensterhöhe, abzüglich Platz für den Seiten-Header
+    height: calc(100dvh - var(--roddit-top-offset, 92px));
+    min-height: 520px;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  // Inhalt mittig halten, damit Zeilen auf breiten Bildschirmen nicht endlos lang werden.
+  // Der Banner-Hintergrund läuft trotzdem über die volle Breite (nur sein Inhalt wird eingerückt).
+  .roddit-app__banner {
+    padding-inline: max(1.25rem, calc((100% - 1240px) / 2));
+  }
+
+  .roddit-app__layout {
+    width: min(100%, 1240px);
+    margin-inline: auto;
+  }
+}
+
+// Echtes Vollbild (Knopf oben rechts in der App) – gilt für beide Layouts
+.roddit-app.is-fullscreen,
+.roddit-app:fullscreen {
+  height: 100vh;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  .roddit-app__banner {
+    padding-inline: max(1.25rem, calc((100% - 1240px) / 2));
+  }
+
+  .roddit-app__layout {
+    width: min(100%, 1240px);
+    margin-inline: auto;
+  }
+}
+
 // ---------------------------------------------------------------- Skin-Auswahl (Portfolio-Stil)
 .roddit__skins {
   display: flex;
@@ -178,6 +241,28 @@
   &__clock {
     margin-left: auto;
   }
+
+  // Vollbild-Knopf ganz rechts in der Kopfzeile
+  &__fullscreen {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid var(--r-line);
+    border-radius: 50%;
+    background: var(--r-surface);
+    color: var(--r-text);
+    font-size: 15px;
+
+    &:hover {
+      border-color: var(--r-accent);
+      color: var(--r-accent);
+    }
+  }
+
 
   &__banner {
     display: flex;

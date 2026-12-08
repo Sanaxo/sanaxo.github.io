@@ -1,7 +1,7 @@
 node_modules/
 .cache/
 
-# Fertige Seite – wird lokal bzw. von GitHub Actions gebaut
+# docs/ (fertige Seite) wird lokal vom CMS gebaut und MIT committet
 
 *.log
 .DS_Store

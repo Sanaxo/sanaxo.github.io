@@ -5,15 +5,30 @@
  *   <script id="__PORTFOLIO_DATA__" type="application/json">{ settings, page, pages, lang }</script>
  */
 import { languageConfig, setLanguageState } from '../../theme/lib/i18n.js';
-import { pageUrl } from '../../theme/lib/helpers.js';
+import { pageUrl, setRoot } from '../../theme/lib/helpers.js';
 
 export function readPageData() {
   const el = document.getElementById('__PORTFOLIO_DATA__');
   const data = el ? JSON.parse(el.textContent) : { settings: {}, page: {}, pages: [], lang: 'de' };
-  // Sprache sofort festlegen, damit pageUrl() & t() schon vor React stimmen
+  // Sprache & Pfade sofort festlegen, damit pageUrl() & t() schon vor React stimmen
   const { languages, defaultLang } = languageConfig(data.settings?.site);
   setLanguageState({ lang: data.lang, languages, defaultLang });
+  setRoot(data.root);
   return data;
+}
+
+/** Wird die Seite direkt von der Festplatte geöffnet (Doppelklick auf die HTML-Datei)? */
+export const isLocalFile = () => window.location.protocol === 'file:';
+
+/**
+ * Ordner-Links ("sketches/") funktionieren auf einem Webserver, von der Festplatte
+ * aber nicht – dort muss "index.html" dahinter. Diese Funktion ergänzt das bei Bedarf.
+ */
+export function navigableUrl(url) {
+  if (!isLocalFile()) return url;
+  const absolute = new URL(url, window.location.href);
+  if (absolute.protocol === 'file:' && absolute.pathname.endsWith('/')) absolute.pathname += 'index.html';
+  return absolute.href;
 }
 
 /** { languages: ['de','en'], defaultLang: 'de', detection: 'browser' } */
@@ -24,7 +39,7 @@ export function getLanguageConfig(data) {
 /** URL der aktuellen Seite in einer anderen Sprache. */
 export function urlForLanguage(data, lang) {
   const handle = data.page?.handle === '404' ? 'index' : data.page?.handle;
-  return pageUrl(handle, lang);
+  return navigableUrl(pageUrl(handle, lang));
 }
 
 /** localStorage kann im privaten Modus Fehler werfen – deshalb abgesichert. */

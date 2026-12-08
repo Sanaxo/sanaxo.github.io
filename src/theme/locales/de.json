@@ -71,6 +71,8 @@
     },
     "search_results": "{{n}} Treffer für „{{q}}“",
     "search_none": "Keine Posts gefunden für „{{q}}“.",
-    "search_clear": "Suche löschen"
+    "search_clear": "Suche löschen",
+    "fullscreen": "Vollbild",
+    "exit_fullscreen": "Vollbild beenden"
   }
 }

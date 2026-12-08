@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import Site from '../../theme/lib/Site.jsx';
 import { getSchemas } from '../../theme/lib/registry.js';
-import { BASE } from '../../theme/lib/helpers.js';
+import { getRoot } from '../../theme/lib/helpers.js';
 import { getLanguages } from '../../theme/lib/i18n.js';
 import './preview.scss';
 
@@ -52,9 +52,9 @@ function Preview() {
       if (link) {
         event.preventDefault();
         const href = link.getAttribute('href');
-        if ((event.ctrlKey || event.metaKey) && href.startsWith(BASE)) {
+        if ((event.ctrlKey || event.metaKey) && href.startsWith(getRoot())) {
           // "/en/sketches/" → Sprache "en", Seite "sketches"
-          const parts = href.slice(BASE.length).split('#')[0].split('/').filter(Boolean);
+          const parts = href.slice(getRoot().length).split('#')[0].split('/').filter(Boolean);
           const lang = getLanguages().includes(parts[0]) ? parts.shift() : null;
           post({ type: 'navigate', handle: parts[0] || 'index', lang: lang || data?.settings?.site?.defaultLanguage });
           return;

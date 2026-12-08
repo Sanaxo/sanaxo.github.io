@@ -18,11 +18,12 @@ export function pageList(pages = {}) {
 }
 
 /** Nur das, was eine Seite zum Rendern braucht. */
-export function pageProps(settings, pages, handle, lang) {
+export function pageProps(settings, pages, handle, lang, root = '/') {
   return {
     settings,
     page: { handle, ...pages[handle] },
     pages: pageList(pages),
     lang,
+    root, // relativer Weg zum Hauptordner, z.B. "../" (siehe helpers.js)
   };
 }

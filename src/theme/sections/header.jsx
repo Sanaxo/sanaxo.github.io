@@ -1,7 +1,9 @@
 /**
  * Section: Header
- * Navigation mit Logo. Seiten mit "In Navigation anzeigen" erscheinen automatisch,
- * zusätzliche Links (z.B. GitHub) kommen als Blocks dazu.
+ * Navigation mit Logo. Jeder Menüpunkt ist ein Block:
+ *   „Seite“ – Link auf eine Seite der Website (Beschriftung optional)
+ *   „Link“  – beliebige Adresse (z.B. GitHub), optional mit Icon
+ * Optional können alle Seiten mit „In Navigation anzeigen“ automatisch angehängt werden.
  * Auf dem Handy wird daraus ein Drawer mit Hamburger-Button (wie im Legacy-Megamenu).
  */
 import { useEffect, useState } from 'react';
@@ -24,7 +26,17 @@ export const schema = {
     { type: 'image', id: 'logo_image', label: 'Logo-Bild (optional)' },
     { type: 'range', id: 'logo_height', label: 'Logo-Höhe', min: 20, max: 80, step: 2, unit: 'px', default: 36 },
     { type: 'header', content: 'Navigation' },
-    { type: 'checkbox', id: 'show_pages', label: 'Seiten automatisch verlinken', default: true },
+    {
+      type: 'paragraph',
+      content: 'Die Menüpunkte sind die Blocks dieser Section: „Seite“ verlinkt eine Seite der Website, „Link“ eine beliebige Adresse. Reihenfolge per Drag & Drop.',
+    },
+    {
+      type: 'checkbox',
+      id: 'show_pages',
+      label: 'Zusätzlich alle Seiten automatisch anhängen',
+      info: 'Hängt alle Seiten mit „In Navigation anzeigen“ an, die noch nicht als Block im Menü sind.',
+      default: false,
+    },
     { type: 'checkbox', id: 'sticky', label: 'Beim Scrollen oben fixieren', default: true },
     {
       type: 'select',
@@ -52,6 +64,14 @@ export const schema = {
   ],
   blocks: [
     {
+      type: 'page',
+      name: 'Seite',
+      settings: [
+        { type: 'page', id: 'page', label: 'Seite' },
+        { type: 'text', id: 'label', label: 'Beschriftung', info: 'Leer = Name der Seite in der Navigation (Seiten-Einstellungen).' },
+      ],
+    },
+    {
       type: 'link',
       name: 'Link',
       settings: [
@@ -75,7 +95,12 @@ export default function Header({ settings, blocks }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navPages = settings.show_pages ? pages.filter((p) => p.showInNav) : [];
+  const { editor } = useSite();
+  const pageByHandle = Object.fromEntries(pages.map((p) => [p.handle, p]));
+
+  // Seiten, die schon als Block im Menü stehen, nicht doppelt automatisch anhängen
+  const linkedPages = new Set(blocks.filter((b) => b.type === 'page').map((b) => b.settings.page));
+  const autoPages = settings.show_pages ? pages.filter((p) => p.showInNav && !linkedPages.has(p.handle)) : [];
 
   return (
     <div className={cx('site-header', settings.sticky && 'is-sticky', scrolled && 'is-scrolled', open && 'is-open')}>
@@ -90,14 +115,29 @@ export default function Header({ settings, blocks }) {
 
         <nav className={cx('site-header__nav', `align-${settings.align}`)}>
           <ul>
-            {navPages.map((p) => (
-              <li key={p.handle}>
-                <a href={pageUrl(p.handle)} className={cx(p.handle === page.handle && 'is-active')}>
-                  {p.navLabel || p.title}
-                </a>
-              </li>
-            ))}
-            {blocks.map((block) => (
+            {blocks.map((block) => {
+              // Block „Seite“: Link auf eine Seite der Website
+              if (block.type === 'page') {
+                const target = pageByHandle[block.settings.page];
+                if (!target && block.settings.page !== 'index') {
+                  return editor ? (
+                    <li key={block.id} {...block.attrs}>
+                      <a className="site-header__missing">{block.settings.label || '– Seite wählen –'}</a>
+                    </li>
+                  ) : null;
+                }
+                const handle = block.settings.page;
+                return (
+                  <li key={block.id} {...block.attrs}>
+                    <a href={pageUrl(handle)} className={cx(handle === page.handle && 'is-active')}>
+                      {block.settings.label || target?.navLabel || target?.title || handle}
+                    </a>
+                  </li>
+                );
+              }
+
+              // Block „Link“: beliebige Adresse
+              return (
               <li key={block.id} {...block.attrs}>
                 <a
                   href={resolveLink(block.settings.link)}
@@ -106,6 +146,14 @@ export default function Header({ settings, blocks }) {
                 >
                   {block.settings.icon && <Image src={block.settings.icon} alt="" className="site-header__icon" />}
                   {block.settings.label}
+                </a>
+              </li>
+              );
+            })}
+            {autoPages.map((p) => (
+              <li key={p.handle}>
+                <a href={pageUrl(p.handle)} className={cx(p.handle === page.handle && 'is-active')}>
+                  {p.navLabel || p.title}
                 </a>
               </li>
             ))}

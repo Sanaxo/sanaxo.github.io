@@ -31,7 +31,7 @@ export default defineConfig({
     port: 5173,
     watch: {
       // Speichern im CMS soll keinen Reload auslösen; Altlasten & Build ignorieren
-      ignored: ['**/legacy/**', '**/dist/**', '**/.cache/**', '**/content/**', '**/graphify-out/**', '**/assets/**'],
+      ignored: ['**/legacy/**', '**/docs/**', '**/.cache/**', '**/content/**', '**/graphify-out/**', '**/assets/**'],
     },
   },
   optimizeDeps: {

@@ -86,7 +86,7 @@ function SectionInspector({ selection }) {
           <button className="link-btn" onClick={() => dispatch({ type: 'SELECT', selection: { group, sectionId } })}>
             <Icon name="chevronLeft" size={14} /> {schema.name}
           </button>
-          <h2>{itemLabel(block, blockSchema?.name || block.type, L)}</h2>
+          <h2>{itemLabel(block, blockSchema?.name || block.type, L, state.content.pages)}</h2>
           <span className="inspector__type">Block · {blockSchema?.name || block.type}</span>
         </div>
         <div className="inspector__body">
