@@ -104,7 +104,7 @@ function BuildButton() {
     <button
       className={`btn btn--accent-outline build-btn build-btn--${build.status}`}
       onClick={() => dispatch({ type: 'UI', patch: { modal: { type: 'build' } } })}
-      title={`Fertige Seite in docs/${time} – klicken für Details`}
+      title={`Fertige Seite im Hauptordner${time} – klicken für Details`}
     >
       {build.status === 'running' ? <span className="spinner" /> : <Icon name={build.status === 'error' ? 'close' : build.status === 'ok' ? 'check' : 'rocket'} />}
       {labels[build.status]}
@@ -166,7 +166,7 @@ export default function TopBar() {
           className={`btn ${dirty ? 'btn--primary' : 'btn--ghost'}`}
           onClick={save}
           disabled={!dirty}
-          title="Speichern und Seite nach docs/ bauen (Strg+S)"
+          title="Speichern und Seite bauen (Strg+S)"
         >
           <Icon name={dirty ? 'save' : 'check'} /> {dirty ? 'Speichern' : 'Gespeichert'}
         </button>

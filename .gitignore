@@ -1,7 +1,7 @@
 node_modules/
 .cache/
 
-# docs/ (fertige Seite) wird lokal vom CMS gebaut und MIT committet
+# Die fertige Seite (index.html, Seiten-Ordner, build/) wird im Hauptordner gebaut und MIT committet
 
 *.log
 .DS_Store

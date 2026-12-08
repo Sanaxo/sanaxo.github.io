@@ -309,12 +309,14 @@ function BuildModal({ close }) {
       }
     >
       <p>
-        Erzeugt die fertige, statische Seite im Ordner <code>docs/</code>. Das passiert automatisch bei jedem{' '}
+        Erzeugt die fertige, statische Seite direkt im Hauptordner des Projekts (<code>index.html</code>,{' '}
+        <code>sketches/</code>, <code>en/</code> …). Die Bilder und Videos kommen direkt aus <code>assets/</code>. Das
+        passiert automatisch bei jedem{' '}
         <strong>Speichern</strong> – hier kannst du den letzten Build ansehen oder neu starten.
       </p>
       <p className="muted">
-        Veröffentlichen: <code>docs/</code> committen & auf <code>main</code> pushen – GitHub Pages liefert den Ordner
-        aus (siehe README). Ansehen: <code>npm run preview</code> oder einfach <code>docs/index.html</code> doppelklicken.
+        Veröffentlichen: committen & auf <code>main</code> pushen – GitHub Pages liefert den Hauptordner aus (siehe
+        README). Ansehen: <code>npm run preview</code> oder einfach <code>index.html</code> im Projektordner doppelklicken.
       </p>
       {running && <div className="build-result">Baue die Seite …</div>}
       {!running && build.status !== 'idle' && (
@@ -365,7 +367,7 @@ function QuitModal({ close }) {
       {dirty && (
         <p className="notice notice--error">
           Du hast <strong>ungespeicherte Änderungen</strong>. „Speichern & beenden“ speichert sie und baut die Seite
-          vorher noch nach <code>docs/</code>.
+          die Seite vorher noch.
         </p>
       )}
       {building && <p className="muted">Ein Build läuft gerade – das CMS wartet, bis er fertig ist.</p>}

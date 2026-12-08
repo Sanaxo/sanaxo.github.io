@@ -33,8 +33,8 @@ Dann <http://localhost:5173> öffnen – das ist das CMS.
 | Befehl | Was passiert |
 | --- | --- |
 | `npm run dev` | Startet das CMS (Editor + Live-Vorschau) |
-| `npm run build` | Baut die fertige Seite nach `docs/` (macht das CMS bei jedem Speichern automatisch) |
-| `npm run preview` | Zeigt die gebaute Seite aus `docs/` lokal an (oder `docs/index.html` doppelklicken) |
+| `npm run build` | Baut die fertige Seite in den Hauptordner (macht das CMS bei jedem Speichern automatisch) |
+| `npm run preview` | Zeigt die gebaute Seite lokal an (oder `index.html` im Projektordner doppelklicken) |
 | `npm run new:section -- name "Anzeigename"` | Legt eine neue Section an |
 | `npm run new:snippet -- Name` | Legt ein neues Snippet an |
 
@@ -65,8 +65,8 @@ Dann <http://localhost:5173> öffnen – das ist das CMS.
 * **Seiten-Einstellungen** (Zahnrad neben dem Seiten-Menü) – Titel, Adresse, Navigation.
 * **Mediathek** – bei jedem Bild-Feld auf „Auswählen“. Dateien per Drag & Drop hochladen.
 * **Speichern** – `Strg+S` oder Button. Schreibt die Inhalte nach `content/` **und baut danach
-  automatisch die fertige Seite nach `docs/`**. Wird während eines Builds erneut gespeichert,
-  baut das CMS danach noch einmal – `docs/` ist also immer auf dem neuesten Stand.
+  automatisch die fertige Seite in den Hauptordner**. Wird während eines Builds erneut gespeichert,
+  baut das CMS danach noch einmal – die Seite ist also immer auf dem neuesten Stand.
 * **Rückgängig/Wiederholen** – `Strg+Z` / `Strg+Y`.
 * **Links in der Vorschau** folgen: `Strg` + Klick.
 * **Build-Knopf** – zeigt den Status (*Baue …*, *Seite gebaut*, *Build-Fehler*). Ein Klick öffnet
@@ -101,19 +101,31 @@ portfolio/
 │  ├─ settings.json              ← Website, Sprachen, Theme-Werte, Header & Footer
 │  └─ pages/*.json               ← eine Datei pro Seite (index.json = Startseite)
 ├─ scripts/                      ← Werkzeuge: Build, Vorschau, lokale API, Generatoren
-├─ docs/                         ← FERTIGE SEITE (generiert, nicht von Hand ändern)
+├─ index.html, 404.html          ← FERTIGE SEITE (generiert, nicht von Hand ändern) …
+├─ sketches/, roddit/, en/ …     ← … eine Ordner je Seite bzw. Sprache (generiert)
+├─ build/                        ← … minifiziertes JS/CSS (generiert)
+├─ .site-files.json             ← Liste aller vom Build erzeugten Dateien
 └─ legacy/                       ← alte Versionen (nur Referenz, nicht im Git)
 ```
 
-`docs/` entsteht bei jedem Build komplett neu: JS/CSS landen minifiziert in `docs/build/`,
-die Seiten als HTML (`docs/index.html`, `docs/en/…`), und `assets/` wird nach `docs/assets/`
-kopiert. `docs/` wird mit committet, weil GitHub Pages die Seite direkt aus diesem Ordner ausliefert.
+Die fertige Seite wird **direkt in den Hauptordner** gebaut: `index.html`, `404.html`, ein Ordner
+je Seite (`sketches/index.html` …), ein Ordner je weiterer Sprache (`en/…`) und `build/` mit dem
+minifizierten JS/CSS. **Bilder und Videos werden nicht kopiert** – die Seiten verlinken direkt auf
+`assets/`. So liegt jede Mediendatei nur einmal im Repo, und `src/` und die fertige Seite benutzen
+dieselbe.
+
+Der Build löscht nur Dateien, die er selbst erzeugt hat (Liste in `.site-files.json`, schreibt er
+bei jedem Lauf neu). Neue Seiten aus dem CMS kommen automatisch dazu, gelöschte oder umbenannte
+verschwinden beim nächsten Build. Deine Quellordner (`src/`, `assets/`, `content/` …) fasst er nie an;
+Seiten dürfen deshalb auch nicht `src`, `assets`, `content`, `scripts`, `build`, `docs` … heißen.
+Es läuft immer nur ein Build gleichzeitig, und geschrieben wird erst, wenn alle Seiten fertig
+gerendert sind.
 
 Die fertige Seite ist **statisches HTML + React**: Jede Seite ist vorgerendert (funktioniert auch
 ohne JavaScript), danach übernimmt React die Interaktionen. Alle Pfade sind **relativ**
-(`./build/…`, `../assets/…`) und das Script ist ein normales `<script defer>` – deshalb läuft
-`docs/` auf GitHub Pages, auf jedem Webserver, in einem Unterordner **und per Doppelklick direkt
-von der Festplatte** (dann hängt das Feature `local-file-links.js` an Ordner-Links `index.html` an).
+(`./build/…`, `../assets/…`) und das Script ist ein normales `<script defer>` – deshalb läuft die
+Seite auf GitHub Pages, auf jedem Webserver **und per Doppelklick direkt von der Festplatte**
+(dann hängt das Feature `local-file-links.js` an Ordner-Links `index.html` an).
 
 ---
 
@@ -559,7 +571,7 @@ kein HTML von Hand ändern. Noch der Knopf ins SCSS (innerhalb von `.zitate { �
    „Alle 4 Zitate zeigen“ erscheint.
 2. Oben auf **EN** umschalten, Zitate übersetzen; der Knopf heißt jetzt „Show all 4 quotes“.
 3. In der Vorschau auf Handy/Tablet umschalten.
-4. **Speichern** – das CMS baut die Seite automatisch nach `docs/`. Mit `npm run preview` kannst du
+4. **Speichern** – das CMS baut die Seite automatisch (in den Hauptordner). Mit `npm run preview` kannst du
    sie wie online ansehen.
 
 ### Regeln, die du kennen solltest
@@ -702,6 +714,9 @@ Globale Infos (alle Seiten, aktuelle Seite, Editor-Modus) bekommst du mit
   `clickable`, `legacy-hover`, `heading-font`, `visually-hidden`.
 * Theme-Einstellungen mit `cssVar` landen als CSS-Variablen auf `:root`, z.B.
   `var(--color-accent)`, `var(--radius)`, `var(--font-heading)`, `var(--max-width)`.
+* **Bilder nie als CSS-Variable** (`url()` in Variablen wird relativ zu `build/style.css` aufgelöst →
+  auf der Startseite kaputt). Bild-Settings bekommen stattdessen `cssSelector` + `cssProperty`,
+  z.B. `{ type: 'image', id: 'background_image', cssSelector: '.site', cssProperty: 'background-image' }`.
 * `<html>` hat `no-js` bzw. `js` – z.B. `.js .x { … }` nur mit JavaScript.
 * Globale Klassen: `.container`, `.panel` (Milchglas), `.section-heading`, `.eyebrow`, `.text-muted`, `.rte`.
 * Neue globale Theme-Einstellung? In `src/theme/settings.schema.js` eintragen – erscheint sofort im
@@ -711,18 +726,19 @@ Globale Infos (alle Seiten, aktuelle Seite, Editor-Modus) bekommst du mit
 
 ## Veröffentlichen auf GitHub Pages
 
-GitHub Pages liefert die Seite direkt aus dem Ordner **`docs/`** aus:
+GitHub Pages liefert die Seite direkt aus dem **Hauptordner** des Repos aus:
 
 1. Einmalig auf GitHub: *Settings → Pages → Build and deployment → Source: „Deploy from a branch“*,
-   Branch **`main`**, Ordner **`/docs`** → *Save*.
-2. Im CMS **Speichern** (baut automatisch nach `docs/`).
-3. `docs/` (und deine übrigen Änderungen) committen und auf `main` pushen. Nach 1–2 Minuten ist die
-   Seite online.
+   Branch **`main`**, Ordner **`/ (root)`** → *Save*.
+2. Im CMS **Speichern** (baut automatisch).
+3. Alles committen (inkl. der gebauten Dateien, `build/` und `.site-files.json`) und auf `main`
+   pushen. Nach 1–2 Minuten ist die Seite unter `https://<name>.github.io/` online.
 
-Vorher ansehen: `npm run preview` (wie online) oder `docs/index.html` doppelklicken.
+Vorher ansehen: `npm run preview` (wie online) oder `index.html` im Projektordner doppelklicken.
 
-> Wird statt deiner Seite die README angezeigt, steht in den Pages-Einstellungen noch
-> „/ (root)“ statt „/docs“.
+> Weil der ganze Hauptordner veröffentlicht wird, sind auch `src/`, `content/` usw. unter der
+> Adresse abrufbar – das Repo ist ohnehin öffentlich. `.nojekyll` sorgt dafür, dass GitHub die
+> Dateien unverändert ausliefert.
 
 **Basis-Pfad:** Wegen der relativen Pfade funktioniert die Seite in jedem Ordner. Der Basis-Pfad
 (*Theme → Allgemein*) wird nur noch für die `404.html` und die `hreflang`-Links gebraucht: `/` für
@@ -764,8 +780,10 @@ sie sind zu groß für das Repo. Eigene Videos können über die Mediathek hochg
 * **Section zeigt einen roten Fehlerkasten in der Vorschau** – die Fehlermeldung steht im Kasten;
   die restliche Seite läuft weiter.
 * **„Unbekannte Section“** – zu einem `type` in `content/` fehlt die Datei `src/theme/sections/<type>.jsx`.
-* **Online erscheint die README statt der Seite** – Pages-Quelle auf `main` + `/docs` stellen (siehe oben).
-* **`docs/` ist veraltet** – im CMS speichern oder `npm run build`; danach `docs/` committen.
+* **Online fehlen Seiten oder Bilder** – Pages-Quelle muss `main` + `/ (root)` sein; nach dem Speichern
+  im CMS alle Dateien committen (auch `build/`, die Seiten-Ordner und `.site-files.json`).
+* **„Die Seite … heißt wie ein reservierter Ordner“** – die Seite im CMS umbenennen (Adresse).
+* **„Es läuft bereits ein Build“** – kurz warten; CMS und `npm run build` laufen nie gleichzeitig.
 * **Ein Key wie `gallery.zoom` steht im Text** – der Key fehlt in `src/theme/locales/<sprache>.json`.
 * **Seite springt beim Testen immer auf EN/DE** – gespeicherte Sprachwahl im Browser:
   `localStorage.removeItem('portfolio.language')` in der Browser-Konsole.

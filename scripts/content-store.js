@@ -10,7 +10,13 @@ export const PAGES_DIR = path.join(CONTENT_DIR, 'pages');
 export const SETTINGS_FILE = path.join(CONTENT_DIR, 'settings.json');
 export const MEDIA_DIR = ASSETS_DIR;
 
-export const isValidHandle = (handle) => /^[a-z0-9][a-z0-9-]*$/.test(handle);
+/**
+ * Seiten werden direkt im Hauptordner gebaut (sketches/index.html …). Diese Namen
+ * sind Ordner des Projekts bzw. vom Build belegt und dürfen keine Seite sein.
+ */
+export const RESERVED_HANDLES = ['src', 'assets', 'content', 'scripts', 'legacy', 'node_modules', 'graphify-out', 'build', 'docs', 'cache'];
+
+export const isValidHandle = (handle) => /^[a-z0-9][a-z0-9-]*$/.test(handle) && !RESERVED_HANDLES.includes(handle);
 
 export function readContent() {
   const settings = JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8'));
@@ -27,7 +33,9 @@ const writeJson = (file, data) => fs.writeFileSync(file, JSON.stringify(data, nu
 /** Speichert alles. Seiten-Dateien, die es im neuen Stand nicht mehr gibt, werden gelöscht. */
 export function writeContent({ settings, pages }) {
   for (const handle of Object.keys(pages)) {
-    if (!isValidHandle(handle)) throw new Error(`Ungültiger Seiten-Handle: "${handle}"`);
+    if (!isValidHandle(handle)) {
+      throw new Error(`Ungültige Seiten-Adresse „${handle}“ (erlaubt: a–z, 0–9, -; nicht: ${RESERVED_HANDLES.join(', ')})`);
+    }
   }
   if (!pages.index) throw new Error('Die Startseite (index) darf nicht fehlen.');
 

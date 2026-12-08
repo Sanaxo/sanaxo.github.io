@@ -76,7 +76,7 @@ p {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-image: var(--bg-image);
+  // background-image kommt aus dem Theme-Setting (Inline-<style> in Site.jsx)
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

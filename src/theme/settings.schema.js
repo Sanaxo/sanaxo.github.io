@@ -64,7 +64,7 @@ export default [
   {
     name: 'Hintergrund',
     settings: [
-      { type: 'image', id: 'background_image', label: 'Hintergrundbild (fixiert)', default: '/assets/backgrounds/bg-layer-1.png', cssVar: '--bg-image' },
+      { type: 'image', id: 'background_image', label: 'Hintergrundbild (fixiert)', default: '/assets/backgrounds/bg-layer-1.png', cssSelector: '.site', cssProperty: 'background-image' },
       { type: 'range', id: 'background_blur', label: 'Unschärfe der Panels', min: 0, max: 40, step: 1, unit: 'px', default: 14, cssVar: '--glass-blur' },
       { type: 'checkbox', id: 'background_fixed', label: 'Hintergrund fixiert (Parallax)', default: true },
     ],

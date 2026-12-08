@@ -47,7 +47,7 @@
           "id": "b001a",
           "type": "video",
           "settings": {
-            "video": "https://sanaxo.github.io/src/assets/videos/Destiny2Clip1.mp4",
+            "video": "/assets/videos/Destiny2Clip1.mp4",
             "poster": "",
             "title": {
               "de": "Einen Super in einem Schmelztiegel-Match ausschalten",
@@ -61,7 +61,7 @@
           "id": "b001b",
           "type": "video",
           "settings": {
-            "video": "https://sanaxo.github.io/src/assets/videos/RocketLeagueClip1.mp4",
+            "video": "/assets/videos/RocketLeagueClip1.mp4",
             "poster": "",
             "title": {
               "de": "Zwei Gegner ausspielen und ein Tor schießen",
@@ -75,7 +75,7 @@
           "id": "b001c",
           "type": "video",
           "settings": {
-            "video": "https://sanaxo.github.io/src/assets/videos/OverwatchClip1.mp4",
+            "video": "/assets/videos/OverwatchClip1.mp4",
             "poster": "",
             "title": {
               "de": "Ein Fünffach-Kill durch zwei koordinierte Ultimates",
@@ -89,7 +89,7 @@
           "id": "b001d",
           "type": "video",
           "settings": {
-            "video": "https://sanaxo.github.io/src/assets/videos/OverwatchClip2.mp4",
+            "video": "/assets/videos/OverwatchClip2.mp4",
             "poster": "",
             "title": {
               "de": "Einen Junkrat aus der Luft fischen",
@@ -103,7 +103,7 @@
           "id": "b001e",
           "type": "video",
           "settings": {
-            "video": "https://sanaxo.github.io/src/assets/videos/WipeOut.mp4",
+            "video": "/assets/videos/WipeOut.mp4",
             "poster": "",
             "title": {
               "de": "Zu nah an die Sonne geboostet",
@@ -117,7 +117,7 @@
           "id": "b001f",
           "type": "video",
           "settings": {
-            "video": "https://sanaxo.github.io/src/assets/videos/KHIII-Vanitas.mp4",
+            "video": "/assets/videos/KHIII-Vanitas.mp4",
             "poster": "",
             "title": {
               "de": "Vanitas auf dem höchsten Schwierigkeitsgrad besiegt",
@@ -131,7 +131,7 @@
           "id": "b001g",
           "type": "video",
           "settings": {
-            "video": "https://sanaxo.github.io/src/assets/videos/KHIII-Xion.mp4",
+            "video": "/assets/videos/KHIII-Xion.mp4",
             "poster": "",
             "title": {
               "de": "Xion mit dem Königsschlüssel auf dem höchsten Schwierigkeitsgrad besiegt",

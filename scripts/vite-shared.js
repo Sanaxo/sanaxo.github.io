@@ -10,8 +10,8 @@ export const SRC = path.join(ROOT, 'src');
 export const THEME_DIR = path.join(SRC, 'theme');
 export const THEME_STYLES = path.join(THEME_DIR, 'styles');
 export const ASSETS_DIR = path.join(ROOT, 'assets'); // Bilder, Schriften, Videos (nur EINMAL vorhanden)
-// Fertige Seite (wird generiert). "docs", weil GitHub Pages ohne Actions nur / oder /docs ausliefert.
-export const OUT_DIR = path.join(ROOT, 'docs'); 
+// Die fertige Seite wird direkt in den Hauptordner gebaut (GitHub Pages: main, / (root)).
+// Welche Dateien dazugehören, steht in .site-files.json (siehe scripts/build-site.js).
 
 export function sharedConfig() {
   return {

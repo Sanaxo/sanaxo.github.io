@@ -9,7 +9,7 @@ Die Benutzerin/der Benutzer kann gut HTML, CSS/SCSS und JavaScript, aber wenig R
 
 Für Architekturfragen zuerst `graphify-out/GRAPH_REPORT.md` und `graphify-out/graph.json` lesen.
 Nach größeren Änderungen aktualisieren (`/graphify . --update`). `.graphifyignore` schließt
-`legacy/`, `node_modules/`, `docs/`, `assets/`, `.cache/` aus.
+`legacy/`, `node_modules/`, `assets/`, `.cache/` und die generierte Seite (`build/`, Seiten-HTML) aus.
 
 ## Befehle
 
@@ -17,8 +17,8 @@ Nach größeren Änderungen aktualisieren (`/graphify . --update`). `.graphifyig
 | --- | --- |
 | `npm install` | Abhängigkeiten (react 18, vite 5, sass 1.77, @vitejs/plugin-react) |
 | `npm run dev` | CMS auf http://localhost:5173 (`/` wird auf `src/cms/index.html` umgeschrieben) |
-| `npm run build` | `scripts/build-site.js` → statische Seite in `docs/` (wird committet, Pages liefert `/docs` aus) |
-| `npm run preview` | `docs/` lokal ausliefern (Port 4173, `-- --no-open` ohne Browser) |
+| `npm run build` | `scripts/build-site.js` → statische Seite direkt in den Hauptordner (wird committet, Pages liefert `/ (root)` aus) |
+| `npm run preview` | Hauptordner lokal ausliefern (Port 4173, `-- --no-open` ohne Browser) |
 | `npm run new:section -- <kebab-name> "<Name>"` | Section-Gerüst in `src/theme/sections/` |
 | `npm run new:snippet -- <PascalName>` | Snippet-Gerüst in `src/theme/snippets/` |
 
@@ -37,8 +37,10 @@ assets/       Medien (einzige Quelle). Dev: Vite liefert sie direkt unter /asset
 content/      settings.json + pages/<handle>.json (vom CMS geschrieben)
 scripts/      Node-Tooling: vite-shared.js, build-site.js, preview-site.js, cms-api.js,
               content-store.js, new-section.js, new-snippet.js
-docs/         Build-Ausgabe (WIRD COMMITTET – GitHub Pages „Deploy from branch“ main:/docs):
-              *.html, en/…, build/ (JS/CSS), assets/ (Kopie), .nojekyll. Kein CI – gebaut wird lokal im CMS.
+(Hauptordner) Build-Ausgabe, WIRD COMMITTET (GitHub Pages „Deploy from branch“ main, / (root)):
+              index.html, 404.html, <seite>/index.html, <lang>/…, build/ (JS/CSS), .nojekyll,
+              .site-files.json (Liste der generierten Dateien). Medien NICHT kopiert → direkt assets/.
+              Kein CI – gebaut wird lokal im CMS.
 legacy/       alte Stände, nur Referenz, gitignored – nichts daraus importieren
 ```
 
@@ -51,9 +53,9 @@ content/*.json ──(GET/PUT /__cms/content)──► CMS (src/cms)  ──post
                                                 ▼                                      ▼
                                    scripts/cms-api.js (Vite-Plugin)        src/theme/lib/Site.jsx ◄── EIN Renderer
                                                                                        ▲
-scripts/build-site.js: Vite-Client-Build (root src/site, base './', IIFE, assetsDir "build") → docs/
+scripts/build-site.js: Vite-Client-Build (root src/site, base './', IIFE) → .cache/client → build/ im Hauptordner
                        + SSR-Build → .cache/ssr/entry-server.mjs → renderToString je Seite × Sprache
-                       + cpSync(assets → docs/assets)
+                       + Seiten-HTML in den Hauptordner (keine Medien-Kopie)
 ```
 
 * **Ein Renderer:** `src/theme/lib/Site.jsx` (Header-Gruppe, Seiten-Sections, Footer-Gruppe).
@@ -72,10 +74,10 @@ scripts/build-site.js: Vite-Client-Build (root src/site, base './', IIFE, assets
 * **Lokale API** (nur Dev): `GET/PUT /__cms/content`, `GET/POST/DELETE /__cms/media?path=`,
   `POST /__cms/build`. `PUT /__cms/content` schreibt alles und löscht fehlende Seiten-JSONs.
   `safeMediaPath` hält Uploads in `assets/`.
-* Dev-Watcher ignoriert `content/ legacy/ docs/ .cache/ graphify-out/ assets/`;
+* Dev-Watcher ignoriert `content/ legacy/ .cache/ graphify-out/ assets/ build/` und alle `.html` außerhalb von `src/`;
   `optimizeDeps.entries` = die zwei CMS-HTML-Dateien.
 
-## Relative Pfade & statische Ausgabe (docs/)
+## Relative Pfade & statische Ausgabe (Hauptordner)
 
 * Die gebaute Seite muss per **GitHub Pages, beliebigem Webserver, Unterordner UND `file://`**
   (Doppelklick) funktionieren. Deshalb:
@@ -90,7 +92,15 @@ scripts/build-site.js: Vite-Client-Build (root src/site, base './', IIFE, assets
     Keine dynamischen `import()` einbauen (IIFE kann nicht splitten).
   * **Ordner-Links bei file://:** Feature `local-file-links.js` + `navigableUrl()` in `page-data.js`
     hängen `index.html` an. Online bleiben URLs ohne `index.html`.
-* Prüfen: Headless-Chrome `--dump-dom file:///…/docs/index.html` → `<html class="js">` = React lief.
+* **Ausgabe im Hauptordner – Sicherheitsregeln in `build-site.js`:**
+  * Gelöscht wird nur, was in `.site-files.json` steht (HTML, `build/`, `.nojekyll`), nie etwas in
+    `PROTECTED` (src, assets, content, scripts, legacy, node_modules, .git, .cache, .claude, graphify-out).
+    Die Liste wird bei jedem Build aus den aktuellen Seiten neu geschrieben → neue CMS-Seiten automatisch dabei.
+  * `RESERVED_HANDLES` (content-store.js) + Sprachcodes dürfen keine Seiten-Handles sein (CMS-Speichern
+    und Build lehnen ab).
+  * Sperre `.cache/build.lock` (PID) → nie zwei Builds gleichzeitig. Erst alles rendern, dann schreiben.
+* Prüfen: Headless-Chrome `--dump-dom file:///…/index.html` → `<html class="js">` = React lief;
+  jede verlinkte Datei muss existieren (src/href/url() relativ zur HTML-Datei auflösen).
 
 ## Mehrsprachigkeit (src/theme/lib/i18n.js)
 
@@ -106,7 +116,7 @@ scripts/build-site.js: Vite-Client-Build (root src/site, base './', IIFE, assets
   (und in `readPageData()` vor Hydration/Features). `t()`, `pageUrl()`, `resolveLink()` lesen ihn.
   Deshalb funktionieren Links/Keys in Sections ohne Props.
 * **URLs:** Standardsprache im Hauptordner, andere unter `<lang>/`. `pageUrl(handle, lang?)`.
-  404 nur einmal (`docs/404.html`, Standardsprache).
+  404 nur einmal (`404.html`, Standardsprache).
 * CMS: `ui.lang` (TopBar `LanguageSwitch`), `useLang()` in `src/cms/context.js` →
   `{ lang, languages, defaultLang, L }`. `Fields` im Inspector nutzt `getLocalizedRaw/setLocalized`
   (bleibt ein String, solange nur die Standardsprache bearbeitet wird). Titel im CMS immer mit `L()` anzeigen
@@ -206,6 +216,9 @@ export default function Name({ settings, blocks, section }) { … }
 * Mixins mit verschachtelten Regeln (`clickable`, `legacy-hover`) ans **Ende** eines Blocks
   (sonst `mixed-decls`-Warnungen).
 * Farben/Abstände über CSS-Variablen aus `settings.schema.js` (`cssVar`, optional `cssUnit`).
+* **Bilder nie per `cssVar`:** relative `url()` in Custom Properties wird relativ zur nutzenden CSS-Datei
+  (`build/style.css`) aufgelöst. Bild-Settings nutzen `cssSelector` + `cssProperty` → direkte Regel im
+  Inline-`<style>` von `Site.jsx` (relativ zur Seite).
 * `backdrop-filter` macht `position: fixed`-Kinder relativ → im Header unter Desktop deaktiviert.
 
 ## CMS (src/cms/)
@@ -216,7 +229,7 @@ export default function Name({ settings, blocks, section }) { … }
 * **Speichern = Build:** `save()` in `App.jsx` ruft nach `PUT /__cms/content` automatisch `runBuild()`
   (`POST /__cms/build`). Läuft schon ein Build, wird genau einer nachgeholt (`buildAgain`-Ref).
   Status `build = { status: idle|running|ok|error, log, finishedAt }` zeigt `BuildButton` in der TopBar,
-  Details im `BuildModal`. `docs/` ist vom Dev-Watcher ausgeschlossen → kein Reload durch den Build.
+  Details im `BuildModal`. Die Build-Ausgabe ist vom Dev-Watcher ausgeschlossen → kein Reload durch den Build.
 * Vorschau (`Preview.jsx`): iframe immer in echter Gerätebreite (`WIDTHS` 1440/820/390), per
   `transform: scale()` in die Spalte eingepasst (ResizeObserver auf `.preview__area`). Nie wieder auf
   Spaltenbreite rendern – sonst greifen andere Breakpoints als im Browser.
@@ -228,7 +241,8 @@ export default function Name({ settings, blocks, section }) { … }
 * ✅ Neue UI-Texte → Keys in **allen** `src/theme/locales/*.json`.
 * ✅ Nach Änderungen `npm run build` und beide Sprachen prüfen; README (Deutsch, für Menschen) und
   diese Datei aktuell halten.
-* ❌ `docs/` nicht von Hand bearbeiten (wird bei jedem Build gelöscht und neu erzeugt).
+* ❌ Generierte Dateien (Seiten-HTML, `build/`, `.site-files.json`) nicht von Hand bearbeiten.
+* ❌ Medien nie in die Ausgabe kopieren – die Seite verlinkt direkt `assets/`.
 * ❌ Medien nicht doppelt ablegen – nur `assets/`.
 * ❌ Keine Server-Funktionen in der fertigen Seite (GitHub Pages ist statisch).
 * ❌ Section-Typen nicht umbenennen, ohne `content/**/*.json` anzupassen.

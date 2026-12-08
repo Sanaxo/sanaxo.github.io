@@ -1,6 +1,11 @@
 legacy/
 node_modules/
-docs/
+build/
+/index.html
+/404.html
+/en/
+/*/index.html
+.site-files.json
 assets/
 .cache/
 graphify-out/

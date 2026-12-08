@@ -23,11 +23,20 @@ export function resolveTheme(values = {}) {
   return { ...defaultsFor(all), ...values };
 }
 
-/** Theme-Einstellungen mit cssVar → <style>:root{...}</style> */
+/** Theme-Einstellungen mit cssVar → <style>:root{...}</style>, Bilder als direkte Regeln */
 function ThemeStyle({ theme }) {
   const vars = [];
+  const rules = [];
   for (const group of themeSchema) {
     for (const setting of group.settings) {
+      // Bilder NICHT als CSS-Variable: relative url() in Variablen löst der Browser
+      // relativ zur CSS-Datei auf, die var() benutzt (build/style.css) – nicht zur Seite.
+      // Deshalb als direkte Regel hier im <style> der Seite (cssSelector + cssProperty).
+      if (setting.type === 'image' && setting.cssSelector) {
+        const value = theme[setting.id] ? `url("${asset(theme[setting.id])}")` : 'none';
+        rules.push(`${setting.cssSelector}{${setting.cssProperty}:${value};}`);
+        continue;
+      }
       if (!setting.cssVar) continue;
       let value = theme[setting.id];
       if (value === undefined || value === '') {
@@ -41,7 +50,7 @@ function ThemeStyle({ theme }) {
   const fonts = `
 @font-face{font-family:'Aerial';src:url("${asset('/assets/fonts/aerial.ttf')}") format('truetype');font-display:swap;}
 @font-face{font-family:'NovaSquare';src:url("${asset('/assets/fonts/novasquare.ttf')}") format('truetype');font-display:swap;}`;
-  return <style dangerouslySetInnerHTML={{ __html: `${fonts}\n:root{${vars.join('')}}` }} />;
+  return <style dangerouslySetInnerHTML={{ __html: `${fonts}\n:root{${vars.join('')}}\n${rules.join('')}` }} />;
 }
 
 /** Fängt Fehler einer einzelnen Section ab, damit nicht die ganze Seite kaputt geht. */

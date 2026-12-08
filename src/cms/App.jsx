@@ -2,7 +2,7 @@
  * Das CMS: TopBar oben, Sections links, Vorschau in der Mitte, Einstellungen rechts.
  *
  * Speichern schreibt die Inhalte nach content/ und baut danach automatisch die
- * fertige Seite nach docs/. Läuft gerade schon ein Build, wird danach genau
+ * fertige Seite in den Hauptordner des Repos. Läuft gerade schon ein Build, wird danach genau
  * ein weiterer gestartet (damit immer der neueste Stand gebaut ist).
  */
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';

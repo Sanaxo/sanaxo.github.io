@@ -30,8 +30,18 @@ export default defineConfig({
   server: {
     port: 5173,
     watch: {
-      // Speichern im CMS soll keinen Reload auslösen; Altlasten & Build ignorieren
-      ignored: ['**/legacy/**', '**/docs/**', '**/.cache/**', '**/content/**', '**/graphify-out/**', '**/assets/**'],
+      // Speichern im CMS soll keinen Reload auslösen; Altlasten & Build-Ausgabe ignorieren.
+      // Die gebaute Seite liegt im Hauptordner: alle .html außerhalb von src/ + build/.
+      ignored: [
+        '**/legacy/**',
+        '**/.cache/**',
+        '**/content/**',
+        '**/graphify-out/**',
+        '**/assets/**',
+        '**/build/**',
+        '**/.site-files.json',
+        (file) => /\.html$/.test(file) && !file.replace(/\\/g, '/').includes('/src/'),
+      ],
     },
   },
   optimizeDeps: {
